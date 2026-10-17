@@ -1,23 +1,15 @@
 import connectDB from '@/lib/db';
 import User from '@/models/User';
-import jwt from 'jsonwebtoken';
+import { getAuthPayload, authErrorResponse } from '@/lib/auth';
 
 export async function GET(request) {
   try {
+    const auth = getAuthPayload(request);
+    if (!auth.ok) return authErrorResponse(auth);
+
     await connectDB();
 
-    const authHeader = request.headers.get('authorization');
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return Response.json(
-        { success: false, message: 'Not authenticated' },
-        { status: 401 }
-      );
-    }
-
-    const token = authHeader.split(' ')[1];
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-    const user = await User.findById(decoded.userId).select('-password');
+    const user = await User.findById(auth.payload.userId).select('-password');
 
     if (!user) {
       return Response.json(

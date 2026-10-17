@@ -1,9 +1,14 @@
 import connectDB from '@/lib/db';
 import Order from '@/models/Order';
 import { CI_COLLATION, prefixPattern } from '@/lib/search';
+import { getAuthPayload, authErrorResponse } from '@/lib/auth';
+import { ObjectId } from 'mongodb';
 
 export async function GET(request) {
   try {
+    const auth = getAuthPayload(request);
+    if (!auth.ok) return authErrorResponse(auth);
+
     await connectDB();
 
     const { searchParams } = new URL(request.url);
@@ -13,7 +18,20 @@ export async function GET(request) {
     const orderStatus = searchParams.get('orderStatus');
     const paymentStatus = searchParams.get('paymentStatus');
 
+    const isAdmin = auth.payload.role === 'admin';
     const query = {};
+
+    // Non-admin callers only ever see their own orders.
+    if (!isAdmin) {
+      try {
+        query.userId = new ObjectId(auth.payload.userId);
+      } catch {
+        return Response.json(
+          { success: false, message: 'Invalid credentials' },
+          { status: 401 }
+        );
+      }
+    }
 
     if (orderStatus && orderStatus !== 'all') {
       query.orderStatus = orderStatus;
@@ -60,7 +78,7 @@ export async function GET(request) {
   } catch (error) {
     console.error('Error fetching orders:', error);
     return Response.json(
-      { success: false, message: error.message },
+      { success: false, message: 'Failed to load orders' },
       { status: 500 }
     );
   }

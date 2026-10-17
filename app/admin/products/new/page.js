@@ -134,6 +134,7 @@ export default function NewProductPage() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
         },
         body: JSON.stringify(data),
       });
@@ -179,7 +180,7 @@ export default function NewProductPage() {
         </div>
 
         <form onSubmit={handleSubmit} className="max-w-5xl mx-auto">
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden  ">
+          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden  ">
             <div className="p-6 lg:p-8 space-y-8">
               
               <div>

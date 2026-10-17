@@ -1,9 +1,15 @@
 import connectDB from '@/lib/db';
 import User from '@/models/User';
 import { ObjectId } from 'mongodb';
+import { requireAdmin } from '@/lib/auth';
 
 export async function GET(request, { params }) {
   try {
+    const auth = requireAdmin(request);
+    if (!auth.ok) {
+      return Response.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
     await connectDB();
 
     const { id } = await params;
@@ -36,6 +42,11 @@ export async function GET(request, { params }) {
 
 export async function PUT(request, { params }) {
   try {
+    const auth = requireAdmin(request);
+    if (!auth.ok) {
+      return Response.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
     await connectDB();
 
     const { id } = await params;
@@ -80,6 +91,11 @@ export async function PUT(request, { params }) {
 
 export async function DELETE(request, { params }) {
   try {
+    const auth = requireAdmin(request);
+    if (!auth.ok) {
+      return Response.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
     await connectDB();
 
     const { id } = await params;

@@ -81,7 +81,7 @@ export default function WishlistPage() {
             <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-600"></div>
           </div>
         ) : wishlistIds.length === 0 || products.length === 0 ? (
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
+          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-12 text-center">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-red-50 mb-5">
               <Heart className="text-red-400" size={36} />
             </div>

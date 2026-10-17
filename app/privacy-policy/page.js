@@ -50,7 +50,7 @@ export default function PrivacyPolicyPage() {
           <div className="space-y-5">
             
             {/* সেকশন ১ */}
-            <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-start gap-3">
                 <div className="bg-amber-100 rounded-xl w-10 h-10 flex items-center justify-center flex-shrink-0">
                   <i className="fas fa-database text-amber-600"></i>
@@ -69,7 +69,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             {/* সেকশন ২ */}
-            <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-start gap-3">
                 <div className="bg-orange-100 rounded-xl w-10 h-10 flex items-center justify-center flex-shrink-0">
                   <i className="fas fa-chart-line text-orange-600"></i>
@@ -88,7 +88,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             {/* সেকশন ৩ */}
-            <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-start gap-3">
                 <div className="bg-green-100 rounded-xl w-10 h-10 flex items-center justify-center flex-shrink-0">
                   <i className="fas fa-share-alt text-green-600"></i>
@@ -105,7 +105,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             {/* সেকশন ৪ */}
-            <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-start gap-3">
                 <div className="bg-yellow-100 rounded-xl w-10 h-10 flex items-center justify-center flex-shrink-0">
                   <i className="fas fa-cookie-bite text-yellow-600"></i>
@@ -121,7 +121,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             {/* সেকশন ৫ */}
-            <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-start gap-3">
                 <div className="bg-red-100 rounded-xl w-10 h-10 flex items-center justify-center flex-shrink-0">
                   <i className="fas fa-user-shield text-red-600"></i>
@@ -139,7 +139,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             {/* সেকশন ৬ */}
-            <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-start gap-3">
                 <div className="bg-orange-100 rounded-xl w-10 h-10 flex items-center justify-center flex-shrink-0">
                   <i className="fas fa-child text-orange-600"></i>

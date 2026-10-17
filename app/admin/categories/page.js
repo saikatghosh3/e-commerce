@@ -91,7 +91,10 @@ export default function AdminCategoriesPage() {
       };
       const response = await fetch(editingId ? `/api/categories/${editingId}` : '/api/categories', {
         method: editingId ? 'PUT' : 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
+        },
         body: JSON.stringify(payload),
       });
       const data = await response.json();
@@ -131,6 +134,9 @@ export default function AdminCategoriesPage() {
     try {
       const response = await fetch(`/api/categories/${category._id}`, {
         method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
+        },
       });
       const data = await response.json();
 
@@ -211,7 +217,7 @@ export default function AdminCategoriesPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-6">
-          <form onSubmit={handleSubmit} className="bg-white rounded-lg border border-gray-100 p-5 h-fit space-y-4">
+          <form onSubmit={handleSubmit} className="bg-white rounded-lg border border-slate-200 p-5 h-fit space-y-4">
             <div className="flex items-center gap-2 pb-3 border-b border-gray-100">
               <Tag size={18} className="text-orange-600" />
               <h2 className="font-semibold text-gray-900">{editingId ? 'Edit Category' : 'New Category'}</h2>
@@ -352,7 +358,7 @@ export default function AdminCategoriesPage() {
             </div>
           </form>
 
-          <div className="bg-white rounded-lg border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
             {loading ? (
               <div className="h-64 flex items-center justify-center">
                 <Loader2 size={28} className="animate-spin text-orange-600" />

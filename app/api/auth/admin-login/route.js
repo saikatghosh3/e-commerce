@@ -1,24 +1,32 @@
 import connectDB from '@/lib/db';
 import User from '@/models/User';
-import jwt from 'jsonwebtoken';
+import { signAuthToken } from '@/lib/auth';
+import { rateLimit, getClientIp, tooManyResponse } from '@/lib/rate-limit';
+import { loginSchema, validate, validationResponse } from '@/lib/validate';
 
 const ADMIN_EMAIL = 'admin@gmail.com';
 const DEFAULT_ADMIN_PASSWORD = 'Admin@123456';
 
 export async function POST(request) {
   try {
-    await connectDB();
+    const ip = getClientIp(request);
+    const limited = rateLimit({ key: `admin-login:${ip}`, limit: 5, windowMs: 15 * 60 * 1000 });
+    if (!limited.ok) return tooManyResponse(limited);
 
-    const { email, password } = await request.json();
-
-    if (!email || !password) {
-      return Response.json(
-        { success: false, message: 'ইমেইল এবং পাসওয়ার্ড দুটোই প্রয়োজন' },
-        { status: 400 }
-      );
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return validationResponse('Invalid request body');
     }
 
-    const normalizedEmail = email.toLowerCase().trim();
+    const parsed = validate(loginSchema, body);
+    if (!parsed.ok) return validationResponse(parsed.message);
+
+    const normalizedEmail = parsed.data.email.toLowerCase();
+    const { password } = parsed.data;
+
+    await connectDB();
 
     if (normalizedEmail !== ADMIN_EMAIL) {
       return Response.json(
@@ -52,10 +60,9 @@ export async function POST(request) {
       );
     }
 
-    const token = jwt.sign(
+    const token = signAuthToken(
       { userId: user._id.toString(), email: user.email, role: 'admin' },
-      process.env.JWT_SECRET,
-      { expiresIn: '7d' }
+      '7d'
     );
 
     return Response.json(
@@ -73,8 +80,9 @@ export async function POST(request) {
       { status: 200 }
     );
   } catch (error) {
+    console.error('Admin login error:', error);
     return Response.json(
-      { success: false, message: error.message },
+      { success: false, message: 'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।' },
       { status: 500 }
     );
   }

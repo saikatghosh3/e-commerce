@@ -85,7 +85,7 @@ export default function FAQSection() {
                   className={`rounded-xl border bg-white transition-all duration-300 ${
                     isOpen
                       ? 'border-orange-200 shadow-[0_4px_20px_-8px_rgba(249,115,22,0.25)]'
-                      : 'border-slate-200/80 shadow-[0_1px_2px_rgba(16,24,40,0.04)] hover:border-slate-300'
+                      : 'border-slate-200 shadow-[0_1px_2px_rgba(16,24,40,0.04)] hover:border-slate-300'
                   }`}
                 >
                   <button

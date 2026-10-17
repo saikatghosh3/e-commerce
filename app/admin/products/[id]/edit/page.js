@@ -118,6 +118,7 @@ export default function EditProductPage() {
         method: 'PUT', // আপনার API ফাইলে PUT লজিক আছে, তাই এখানে PUT হবে
         headers: {
           'Content-Type': 'application/json',
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
         },
         body: JSON.stringify(formData),
       });
@@ -143,7 +144,7 @@ export default function EditProductPage() {
 
   return (
     <AdminLayout>
-      <div className="max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+      <div className="max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
         <h1 className="text-2xl font-bold text-gray-900 mb-6">পণ্য এডিট করুন</h1>
         
         <form onSubmit={handleSubmit} className="space-y-5">

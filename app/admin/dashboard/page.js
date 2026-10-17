@@ -57,6 +57,9 @@ export default function AdminDashboard() {
     try {
       const response = await fetch(`/api/products/${id}`, {
         method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
+        },
       });
 
       if (response.ok) {
@@ -93,7 +96,7 @@ export default function AdminDashboard() {
           </Link>
         </div>
 
-        <div className="bg-white rounded-md border border-slate-200/80 p-3">
+        <div className="bg-white rounded-md border border-slate-200 p-3">
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={15} />
@@ -112,7 +115,7 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="bg-white rounded-md border border-slate-200/80 overflow-hidden">
+        <div className="bg-white rounded-md border border-slate-200 overflow-hidden">
           {loading ? (
             <div className="flex justify-center items-center h-64">
               <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-orange-600"></div>

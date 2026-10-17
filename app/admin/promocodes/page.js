@@ -117,7 +117,10 @@ export default function AdminPromoCodesPage() {
         editingId ? `/api/promocodes/${editingId}` : '/api/promocodes',
         {
           method: editingId ? 'PUT' : 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
+          },
           body: JSON.stringify(payload),
         }
       );
@@ -140,7 +143,12 @@ export default function AdminPromoCodesPage() {
     if (!ok) return;
 
     try {
-      const res = await fetch(`/api/promocodes/${promo._id}`, { method: 'DELETE' });
+      const res = await fetch(`/api/promocodes/${promo._id}`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
+        },
+      });
       const data = await res.json();
       if (!data.success) throw new Error(data.message);
       showSuccess('প্রোমো কোড ডিলিট হয়েছে');
@@ -154,7 +162,10 @@ export default function AdminPromoCodesPage() {
     try {
       const res = await fetch(`/api/promocodes/${promo._id}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
+        },
         body: JSON.stringify({ isActive: !promo.isActive }),
       });
       const data = await res.json();
@@ -195,7 +206,7 @@ export default function AdminPromoCodesPage() {
         </div>
 
         {/* Search */}
-        <form onSubmit={handleSearch} className="bg-white rounded-lg border border-gray-100 p-3">
+        <form onSubmit={handleSearch} className="bg-white rounded-lg border border-slate-200 p-3">
           <div className="flex gap-2">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={15} />
@@ -214,7 +225,7 @@ export default function AdminPromoCodesPage() {
         </form>
 
         {/* Table */}
-        <div className="bg-white rounded-lg border border-gray-100 overflow-hidden">
+        <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
           {loading ? (
             <div className="flex justify-center items-center h-64">
               <Loader2 className="animate-spin h-8 w-8 text-orange-600" />

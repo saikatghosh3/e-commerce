@@ -3,6 +3,7 @@ import Category from '@/models/Category';
 import Product from '@/models/Product';
 import { invalidateProducts } from '@/lib/cache';
 import { NextResponse } from 'next/server'; // Response এর বদলে NextResponse ব্যবহার করা ভালো
+import { requireAdmin } from '@/lib/auth';
 
 export async function GET(request, { params }) {
   try {
@@ -25,6 +26,11 @@ export async function GET(request, { params }) {
 // আপডেট করার জন্য PUT এবং PATCH উভয়ই সাপোর্ট রাখা ভালো
 export async function PUT(request, { params }) {
   try {
+    const auth = requireAdmin(request);
+    if (!auth.ok) {
+      return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
     await connectDB();
     const { id } = await params;
     const body = await request.json();
@@ -86,6 +92,11 @@ if (!product) {
 
 export async function DELETE(request, { params }) {
   try {
+    const auth = requireAdmin(request);
+    if (!auth.ok) {
+      return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
     await connectDB();
     const { id } = await params;
 

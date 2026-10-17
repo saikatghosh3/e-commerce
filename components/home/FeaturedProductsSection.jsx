@@ -100,14 +100,14 @@
 //         ) : (
 //           <>
 //             {Object.keys(groupedProducts).length === 0 ? (
-//               <div className="text-center py-20 bg-gray-50 rounded-2xl border border-gray-100">
+//               <div className="text-center py-20 bg-gray-50 rounded-2xl border border-slate-200">
 //                 <p className="text-gray-500 text-lg">কোন পণ্য পাওয়া যায়নি</p>
 //               </div>
 //             ) : (
 //               <div className="space-y-20">
 //                 {/* ২. ক্যাটাগরি অনুযায়ী লুপ চালানো হচ্ছে */}
 //                 {Object.entries(groupedProducts).map(([category, products]) => (
-//                   <div key={category} className="bg-white/50 rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100">
+//                   <div key={category} className="bg-white/50 rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
                     
 //                     {/* সেকশনের টাইটেল এবং সব দেখার বাটন */}
 //                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
@@ -196,13 +196,13 @@ export default function FeaturedProductsSection({ featuredProducts, loading }) {
         ) : (
           <>
             {Object.keys(groupedProducts).length === 0 ? (
-              <div className="text-center py-20 bg-gray-50 rounded-2xl border border-gray-100">
+              <div className="text-center py-20 bg-gray-50 rounded-2xl border border-slate-200">
                 <p className="text-gray-500 text-lg">কোন পণ্য পাওয়া যায়নি</p>
               </div>
             ) : (
               <div className="space-y-10 sm:space-y-14 lg:space-y-20">
                 {Object.entries(groupedProducts).map(([category, group]) => (
-                  <div key={category} className="bg-white/50 rounded-2xl p-3 sm:p-5 lg:p-8 shadow-sm border border-gray-100">
+                  <div key={category} className="bg-white/50 rounded-2xl p-3 sm:p-5 lg:p-8 shadow-sm border border-slate-200">
                     
                     <div className="flex items-center justify-between gap-4 mb-5 border-b border-gray-100 pb-4 sm:mb-8">
                       <div>

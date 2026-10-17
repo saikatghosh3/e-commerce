@@ -3,9 +3,15 @@ import Order from '@/models/Order';
 import Product from '@/models/Product';
 import User from '@/models/User';
 import Category from '@/models/Category';
+import { requireAdmin } from '@/lib/auth';
 
 export async function GET(request) {
   try {
+    const auth = requireAdmin(request);
+    if (!auth.ok) {
+      return Response.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
     await connectDB();
 
     const { searchParams } = new URL(request.url);

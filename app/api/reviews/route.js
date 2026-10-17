@@ -3,6 +3,8 @@ import Product from '@/models/Product';
 import { invalidateProducts } from '@/lib/cache';
 import { CI_COLLATION, prefixPattern } from '@/lib/search';
 import { NextResponse } from 'next/server';
+import { rateLimit, getClientIp, tooManyResponse } from '@/lib/rate-limit';
+import { reviewSchema, validate, validationResponse } from '@/lib/validate';
 
 export async function GET(request) {
   try {
@@ -87,16 +89,21 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
-    await connectDB();
-    const body = await request.json();
-    const { productId, user, rating, comment } = body;
+    const limited = rateLimit({ key: `review:${getClientIp(request)}`, limit: 10, windowMs: 60 * 60 * 1000 });
+    if (!limited.ok) return tooManyResponse(limited);
 
-    if (!productId || !user || !rating || !comment) {
-      return NextResponse.json(
-        { success: false, message: 'productId, user, rating, and comment are required' },
-        { status: 400 }
-      );
+    await connectDB();
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return validationResponse('Invalid request body');
     }
+
+    const parsed = validate(reviewSchema, body);
+    if (!parsed.ok) return validationResponse(parsed.message);
+
+    const { productId, user, rating, comment } = parsed.data;
 
     const product = await Product.findById(productId);
     if (!product) {

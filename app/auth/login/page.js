@@ -32,6 +32,17 @@ export default function LoginPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const email = formData.email.trim();
+    if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+      showError('Enter a valid email address');
+      return;
+    }
+    if (!formData.password) {
+      showError('Password is required');
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -40,8 +51,13 @@ export default function LoginPage() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ email, password: formData.password }),
       });
+
+      if (response.status === 429) {
+        showError('Too many attempts. Please wait a moment and try again.');
+        return;
+      }
 
       const data = await response.json();
 

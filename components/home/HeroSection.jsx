@@ -1,28 +1,49 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useSiteData } from '@/lib/SiteDataContext';
 
-const slides = [
+const DEFAULT_SLIDES = [
   { image: '/images/hero1.png', alt: 'প্রথম হিরো ব্যানার' },
-  { image: '/images/heo2.png', alt: 'দ্বিতীয় হিরো ব্যানার' },
-  { image: '/images/vegetables.jpg', alt: 'তৃতীয় হিরো ব্যানার' },
+  { image: '/images/heo2.png', alt: 'দ্বিতীয় হিরো ব্যানার' },
+  { image: '/images/vegetables.jpg', alt: 'তৃতীয় হিরো ব্যানার' },
 ];
 
+const DEFAULT_SIDE_IMAGE = '/images/Badam milk.jpg';
+
 export default function HeroSlider() {
+  const { settings } = useSiteData();
+
+  const slides = useMemo(() => {
+    const fromSettings = (settings?.heroSlides || [])
+      .map((slide) => ({
+        image: (slide?.image || '').trim(),
+        alt: (slide?.alt || '').trim(),
+      }))
+      .filter((slide) => slide.image);
+    return fromSettings.length > 0 ? fromSettings : DEFAULT_SLIDES;
+  }, [settings]);
+
+  const sideImage = (settings?.heroSideImage || '').trim() || DEFAULT_SIDE_IMAGE;
+
   const [currentSlide, setCurrentSlide] = useState(0);
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((current) => (current + 1) % slides.length);
-  }, []);
+  }, [slides.length]);
 
   const prevSlide = useCallback(() => {
     setCurrentSlide((current) => (current - 1 + slides.length) % slides.length);
-  }, []);
+  }, [slides.length]);
+
+  useEffect(() => {
+    setCurrentSlide(0);
+  }, [slides.length]);
 
   useEffect(() => {
     const interval = window.setInterval(nextSlide, 5000);
@@ -54,7 +75,7 @@ export default function HeroSlider() {
         >
           {slides.map((slide, index) => (
             <div
-              key={slide.image}
+              key={`${index}-${slide.image}`}
               className={`absolute inset-0 transition-opacity duration-700 ${
                 index === currentSlide ? 'opacity-100' : 'pointer-events-none opacity-0'
               }`}
@@ -62,7 +83,7 @@ export default function HeroSlider() {
             >
               <Image
                 src={slide.image}
-                alt={slide.alt}
+                alt={slide.alt || 'হিরো ব্যানার'}
                 fill
                 priority={index === 0}
                 sizes="(max-width: 1024px) 100vw, 67vw"
@@ -71,37 +92,41 @@ export default function HeroSlider() {
             </div>
           ))}
 
-          <button
-            type="button"
-            onClick={prevSlide}
-            aria-label="আগের ছবি"
-            className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-sm bg-white/80 text-orange-600 shadow-sm transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600 sm:left-4 sm:h-10 sm:w-10"
-          >
-            <ChevronLeft size={22} />
-          </button>
-          <button
-            type="button"
-            onClick={nextSlide}
-            aria-label="পরের ছবি"
-            className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-sm bg-white/80 text-orange-600 shadow-sm transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600 sm:right-4 sm:h-10 sm:w-10"
-          >
-            <ChevronRight size={22} />
-          </button>
-
-          <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2.5">
-            {slides.map((slide, index) => (
+          {slides.length > 1 && (
+            <>
               <button
-                key={slide.image}
                 type="button"
-                onClick={() => setCurrentSlide(index)}
-                aria-label={`${index + 1} নম্বর ছবি দেখুন`}
-                aria-current={index === currentSlide ? 'true' : undefined}
-                className={`h-2.5 rounded-full transition-all ${
-                  index === currentSlide ? 'w-7 bg-orange-500' : 'w-2.5 bg-orange-200 hover:bg-orange-400'
-                }`}
-              />
-            ))}
-          </div>
+                onClick={prevSlide}
+                aria-label="আগের ছবি"
+                className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-sm bg-white/80 text-orange-600 shadow-sm transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600 sm:left-4 sm:h-10 sm:w-10"
+              >
+                <ChevronLeft size={22} />
+              </button>
+              <button
+                type="button"
+                onClick={nextSlide}
+                aria-label="পরের ছবি"
+                className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-sm bg-white/80 text-orange-600 shadow-sm transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600 sm:right-4 sm:h-10 sm:w-10"
+              >
+                <ChevronRight size={22} />
+              </button>
+
+              <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2.5">
+                {slides.map((slide, index) => (
+                  <button
+                    key={`dot-${index}-${slide.image}`}
+                    type="button"
+                    onClick={() => setCurrentSlide(index)}
+                    aria-label={`${index + 1} নম্বর ছবি দেখুন`}
+                    aria-current={index === currentSlide ? 'true' : undefined}
+                    className={`h-2.5 rounded-full transition-all ${
+                      index === currentSlide ? 'w-7 bg-orange-500' : 'w-2.5 bg-orange-200 hover:bg-orange-400'
+                    }`}
+                  />
+                ))}
+              </div>
+            </>
+          )}
         </div>
 
         <Link
@@ -109,7 +134,7 @@ export default function HeroSlider() {
           className="group relative hidden min-h-[394px] overflow-hidden rounded-lg bg-orange-100 shadow-sm lg:block"
         >
           <Image
-            src="/images/Badam milk.jpg"
+            src={sideImage}
             alt="বাদাম দুধসহ আমাদের জনপ্রিয় পণ্য"
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-105"

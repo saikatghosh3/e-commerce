@@ -3,32 +3,20 @@ import connectDB from '@/lib/db';
 import Order from '@/models/Order';
 import User from '@/models/User';
 import PromoCode from '@/models/PromoCode';
-import jwt from 'jsonwebtoken';
+import { getAuthPayload, authErrorResponse } from '@/lib/auth';
+import { rateLimit, getClientIp, tooManyResponse } from '@/lib/rate-limit';
 
 export async function POST(request) {
   try {
+    const auth = getAuthPayload(request);
+    if (!auth.ok) return authErrorResponse(auth);
+
+    const limited = rateLimit({ key: `pay-init:${auth.payload.userId}:${getClientIp(request)}`, limit: 10, windowMs: 60 * 1000 });
+    if (!limited.ok) return tooManyResponse(limited);
+
     await connectDB();
 
-    const authHeader = request.headers.get('authorization');
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return Response.json(
-        { success: false, message: 'Authentication required. Please login first.' },
-        { status: 401 }
-      );
-    }
-
-    const token = authHeader.split(' ')[1];
-    let decoded;
-    try {
-      decoded = jwt.verify(token, process.env.JWT_SECRET);
-    } catch {
-      return Response.json(
-        { success: false, message: 'Invalid or expired token. Please login again.' },
-        { status: 401 }
-      );
-    }
-
-    const user = await User.findById(decoded.userId);
+    const user = await User.findById(auth.payload.userId);
     if (!user) {
       return Response.json(
         { success: false, message: 'User not found. Please register first.' },

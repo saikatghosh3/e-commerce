@@ -37,7 +37,11 @@ export default function AdminOrdersPage() {
         query.set('search', search.trim());
       }
 
-      const response = await fetch(`/api/orders?${query.toString()}`);
+      const response = await fetch(`/api/orders?${query.toString()}`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
+        },
+      });
       const data = await response.json();
       const nextOrders = data.orders || [];
 
@@ -103,6 +107,7 @@ export default function AdminOrdersPage() {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
         },
         body: JSON.stringify(drafts[orderId]),
       });
@@ -134,6 +139,9 @@ export default function AdminOrdersPage() {
     try {
       const response = await fetch(`/api/orders/${order._id}`, {
         method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
+        },
       });
       const data = await response.json();
 
@@ -204,22 +212,22 @@ export default function AdminOrdersPage() {
             <p className="text-sm text-gray-500 mt-0.5">সকল অর্ডার দেখুন ও আপডেট করুন</p>
           </div>
           <div className="grid grid-cols-3 gap-3">
-            <div className="bg-white rounded-lg px-4 py-2 shadow-sm border border-gray-100">
+            <div className="bg-white rounded-lg px-4 py-2 shadow-sm border border-slate-200">
               <p className="text-xs text-gray-500">মোট অর্ডার</p>
               <p className="text-xl font-bold text-gray-900">{totalOrders}</p>
             </div>
-            <div className="bg-white rounded-lg px-4 py-2 shadow-sm border border-gray-100">
+            <div className="bg-white rounded-lg px-4 py-2 shadow-sm border border-slate-200">
               <p className="text-xs text-gray-500">পেন্ডিং</p>
               <p className="text-xl font-bold text-amber-600">{orders.filter(o => o.orderStatus === 'pending').length}</p>
             </div>
-            <div className="bg-white rounded-lg px-4 py-2 shadow-sm border border-gray-100">
+            <div className="bg-white rounded-lg px-4 py-2 shadow-sm border border-slate-200">
               <p className="text-xs text-gray-500">ডেলিভারেড</p>
               <p className="text-xl font-bold text-green-600">{orders.filter(o => o.orderStatus === 'delivered').length}</p>
             </div>
           </div>
         </div>
 
-        <form onSubmit={handleSearch} className="bg-white rounded-lg shadow-sm border border-gray-100 p-4">
+        <form onSubmit={handleSearch} className="bg-white rounded-lg shadow-sm border border-slate-200 p-4">
           <div className="flex gap-2">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
@@ -237,7 +245,7 @@ export default function AdminOrdersPage() {
           </div>
         </form>
 
-        <div className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+        <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
           {loading ? (
             <div className="flex justify-center items-center h-64">
               <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-orange-600"></div>

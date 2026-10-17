@@ -1,33 +1,37 @@
 import connectDB from '@/lib/db';
 import User from '@/models/User';
-import jwt from 'jsonwebtoken';
+import { getAuthPayload, authErrorResponse } from '@/lib/auth';
+import { rateLimit, getClientIp, tooManyResponse } from '@/lib/rate-limit';
+import { updateProfileSchema, validate, validationResponse } from '@/lib/validate';
 
 export async function PUT(request) {
   try {
-    await connectDB();
+    const auth = getAuthPayload(request);
+    if (!auth.ok) return authErrorResponse(auth);
 
-    const authHeader = request.headers.get('authorization');
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return Response.json(
-        { success: false, message: 'Not authenticated' },
-        { status: 401 }
-      );
+    const ip = getClientIp(request);
+    const limited = rateLimit({ key: `update-profile:${auth.payload.userId || ip}`, limit: 30, windowMs: 60 * 60 * 1000 });
+    if (!limited.ok) return tooManyResponse(limited);
+
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return validationResponse('Invalid request body');
     }
 
-    const token = authHeader.split(' ')[1];
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const parsed = validate(updateProfileSchema, body);
+    if (!parsed.ok) return validationResponse(parsed.message);
 
-    const body = await request.json();
+    await connectDB();
 
-    const allowedFields = ['name', 'phone', 'address', 'avatar'];
     const updates = {};
-    allowedFields.forEach((field) => {
-      if (body[field] !== undefined) {
-        updates[field] = body[field];
-      }
-    });
+    if (parsed.data.name !== undefined) updates.name = parsed.data.name;
+    if (parsed.data.phone !== undefined) updates.phone = parsed.data.phone;
+    if (parsed.data.address !== undefined) updates.address = parsed.data.address;
+    if (parsed.data.avatar !== undefined) updates.avatar = parsed.data.avatar;
 
-    const user = await User.findByIdAndUpdate(decoded.userId, updates, {
+    const user = await User.findByIdAndUpdate(auth.payload.userId, updates, {
       new: true,
       runValidators: true,
     }).select('-password');
@@ -57,7 +61,7 @@ export async function PUT(request) {
   } catch (error) {
     console.error('Update profile error:', error);
     return Response.json(
-      { success: false, message: error.message },
+      { success: false, message: 'Something went wrong. Please try again.' },
       { status: 500 }
     );
   }

@@ -50,6 +50,21 @@ export default function AdminLoginPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !/^\S+@\S+\.\S+$/.test(trimmedEmail)) {
+      const message = 'সঠিক ইমেইল ঠিকানা লিখুন';
+      setError(message);
+      showError(message);
+      return;
+    }
+    if (!password) {
+      const message = 'পাসওয়ার্ড লিখুন';
+      setError(message);
+      showError(message);
+      return;
+    }
+
     setLoading(true);
     setError('');
 
@@ -57,8 +72,15 @@ export default function AdminLoginPage() {
       const res = await fetch('/api/auth/admin-login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: trimmedEmail, password }),
       });
+
+      if (res.status === 429) {
+        const message = 'অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।';
+        setError(message);
+        showError(message);
+        return;
+      }
 
       const data = await res.json();
 

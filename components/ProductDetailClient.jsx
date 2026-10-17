@@ -27,9 +27,9 @@ export default function ProductDetailClient({ product, relatedProducts }) {
           </div>
           <h2 className="text-2xl font-bold text-slate-800 mb-3">পণ্য পাওয়া যায়নি</h2>
           <p className="text-slate-500 mb-6">এই পণ্যটি বর্তমানে unavailable</p>
-          <button onClick={() => router.push('/products')} className="bg-slate-900 text-white px-8 py-3 rounded-lg font-medium hover:bg-slate-800 transition-all">
+          <Link href="/products" className="inline-block bg-slate-900 text-white px-8 py-3 rounded-lg font-medium hover:bg-slate-800 transition-all">
             সকল পণ্য দেখুন
-          </button>
+          </Link>
         </div>
       </div>
     );
@@ -73,11 +73,11 @@ export default function ProductDetailClient({ product, relatedProducts }) {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-12">
-        <div className="bg-white rounded-lg shadow-sm border border-slate-200/60 overflow-hidden mb-6 lg:mb-8">
+        <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden mb-6 lg:mb-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
             <div className="bg-slate-50/50 p-3 sm:p-4 lg:p-5">
               <div
-                className="relative bg-white rounded-lg overflow-hidden mb-3 sm:mb-4 aspect-square cursor-crosshair group shadow-sm border border-slate-200/60"
+                className="relative bg-white rounded-lg overflow-hidden mb-3 sm:mb-4 aspect-square cursor-crosshair group shadow-sm border border-slate-200"
                 ref={imageRef}
                 onMouseMove={handleMouseMove}
                 onMouseEnter={handleMouseEnter}
@@ -134,7 +134,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
                 </span>
               </div>
 
-              <div className="bg-slate-50 rounded-lg p-3.5 mb-4 border border-slate-200/60 sm:p-4 sm:mb-5 lg:p-6 lg:mb-6">
+              <div className="bg-slate-50 rounded-lg p-3.5 mb-4 border border-slate-200 sm:p-4 sm:mb-5 lg:p-6 lg:mb-6">
                 <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 mb-2.5 sm:gap-x-3 sm:mb-3 lg:mb-4">
                   <span className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-slate-900">৳{discountedPrice.toFixed(2)}</span>
                   {product.discount > 0 && (
@@ -193,7 +193,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
           </div>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm border border-slate-200/60 overflow-hidden mb-6 lg:mb-8">
+        <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden mb-6 lg:mb-8">
           <div className="border-b border-slate-100">
             <div className="flex">
               {[{ id: 'description', label: 'বিবরণ' }, { id: 'details', label: 'বিস্তারিত' }, { id: 'reviews', label: 'রিভিউ' }].map((tab) => (

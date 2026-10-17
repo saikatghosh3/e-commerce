@@ -107,7 +107,7 @@ export default function CategoryBar() {
                 </Link>
                 {subs.length > 0 && (
                   <div className="invisible opacity-0 group-hover/cat:visible group-hover/cat:opacity-100 absolute left-0 top-full z-50 transition-all duration-150">
-                    <div className="w-60 bg-white text-slate-700 rounded-b-2xl shadow-2xl border border-slate-100 p-2">
+                    <div className="w-60 bg-white text-slate-700 rounded-b-2xl shadow-2xl border border-slate-200 p-2">
                       <Link
                         href={buildHref(cat.name)}
                         className="flex items-center justify-between px-3 py-2.5 text-[13px] font-semibold text-orange-700 hover:bg-orange-50 rounded-xl"
@@ -155,7 +155,7 @@ export default function CategoryBar() {
             {openMore && (
               <div
                 role="menu"
-                className="absolute right-0 top-full z-50 w-72 bg-white text-slate-700 rounded-b-2xl shadow-2xl border border-slate-100 p-2 max-h-96 overflow-y-auto"
+                className="absolute right-0 top-full z-50 w-72 bg-white text-slate-700 rounded-b-2xl shadow-2xl border border-slate-200 p-2 max-h-96 overflow-y-auto"
               >
                 {overflow.map((cat) => {
                   const subs = subsOf(cat._id);

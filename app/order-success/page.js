@@ -52,9 +52,12 @@ function OrderSuccess() {
       // The Orders API expects a Mongo ObjectId when calling /api/orders/:id
       // The frontend often has an orderNumber (human-friendly). Use the search
       // endpoint to find the order by orderNumber so invoice shows correct data.
+      const token = localStorage.getItem('token');
       const response = await fetch(`/api/orders?search=${encodeURIComponent(
         orderNumber,
-      )}`);
+      )}`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      });
       const data = await response.json();
 
       if (data && data.success && Array.isArray(data.orders) && data.orders.length > 0) {

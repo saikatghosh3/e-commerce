@@ -1,19 +1,29 @@
 import connectDB from '@/lib/db';
 import User from '@/models/User';
-import jwt from 'jsonwebtoken';
+import { signAuthToken } from '@/lib/auth';
+import { rateLimit, getClientIp, tooManyResponse } from '@/lib/rate-limit';
+import { loginSchema, validate, validationResponse } from '@/lib/validate';
 
 export async function POST(request) {
   try {
-    await connectDB();
+    const ip = getClientIp(request);
+    const limited = rateLimit({ key: `login:${ip}`, limit: 5, windowMs: 15 * 60 * 1000 });
+    if (!limited.ok) return tooManyResponse(limited);
 
-    const { email, password } = await request.json();
-
-    if (!email || !password) {
-      return Response.json(
-        { success: false, message: 'Email and password are required' },
-        { status: 400 }
-      );
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return validationResponse('Invalid request body');
     }
+
+    const parsed = validate(loginSchema, body);
+    if (!parsed.ok) return validationResponse(parsed.message);
+
+    const email = parsed.data.email.toLowerCase();
+    const { password } = parsed.data;
+
+    await connectDB();
 
     const user = await User.findOne({ email });
 
@@ -40,10 +50,9 @@ export async function POST(request) {
       );
     }
 
-    const token = jwt.sign(
+    const token = signAuthToken(
       { userId: user._id, email: user.email, role: user.role },
-      process.env.JWT_SECRET,
-      { expiresIn: '7d' }
+      '7d'
     );
 
     return Response.json(
@@ -63,7 +72,7 @@ export async function POST(request) {
   } catch (error) {
     console.error('Login error:', error);
     return Response.json(
-      { success: false, message: error.message },
+      { success: false, message: 'Something went wrong. Please try again.' },
       { status: 500 }
     );
   }

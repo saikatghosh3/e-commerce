@@ -14,12 +14,16 @@ export default function AdminUsersPage() {
   const [selectedUser, setSelectedUser] = useState(null);
   const [saving, setSaving] = useState(false);
 
+  const authHeaders = () => ({
+    Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
+  });
+
   const fetchUsers = async () => {
     setLoading(true);
     try {
       const params = new URLSearchParams({ page, limit: '20' });
       if (search) params.set('search', search);
-      const res = await fetch(`/api/admin/users?${params}`);
+      const res = await fetch(`/api/admin/users?${params}`, { headers: authHeaders() });
       const data = await res.json();
       if (data.success) {
         setUsers(data.users);
@@ -47,7 +51,7 @@ export default function AdminUsersPage() {
     try {
       const res = await fetch(`/api/admin/users/${userId}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...authHeaders() },
         body: JSON.stringify(updates),
       });
       const data = await res.json();
@@ -68,7 +72,10 @@ export default function AdminUsersPage() {
   const handleDeleteUser = async (userId) => {
     if (!confirm('আপনি কি এই ইউজার ডিলিট করতে চান?')) return;
     try {
-      const res = await fetch(`/api/admin/users/${userId}`, { method: 'DELETE' });
+      const res = await fetch(`/api/admin/users/${userId}`, {
+        method: 'DELETE',
+        headers: authHeaders(),
+      });
       const data = await res.json();
       if (data.success) {
         toast.success('ইউজার ডিলিট হয়েছে');

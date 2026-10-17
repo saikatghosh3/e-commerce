@@ -23,6 +23,21 @@ const siteSettingSchema = new mongoose.Schema(
     copyright: { type: String, default: '© ২০২৬ ইলিট স্টোর। সকল অধিকার সংরক্ষিত।' },
     footerTagline: { type: String, default: 'ইলিট কমার্স দ্বারা পরিচালিত' },
     favicon: { type: String, default: '' },
+    heroSlides: {
+      type: [
+        {
+          _id: false,
+          image: { type: String, default: '' },
+          alt: { type: String, default: '' },
+        },
+      ],
+      default: [
+        { image: '/images/hero1.png', alt: 'প্রথম হিরো ব্যানার' },
+        { image: '/images/heo2.png', alt: 'দ্বিতীয় হিরো ব্যানার' },
+        { image: '/images/vegetables.jpg', alt: 'তৃতীয় হিরো ব্যানার' },
+      ],
+    },
+    heroSideImage: { type: String, default: '/images/Badam milk.jpg' },
   },
   { timestamps: true }
 );

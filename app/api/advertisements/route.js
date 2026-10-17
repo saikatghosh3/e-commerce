@@ -37,6 +37,11 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
+    const auth = requireAdmin(request);
+    if (!auth.ok) {
+      return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
     await connectDB();
     const body = await request.json();
 

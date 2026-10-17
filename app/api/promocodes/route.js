@@ -1,6 +1,7 @@
 import connectDB from '@/lib/db';
 import PromoCode from '@/models/PromoCode';
 import { CI_COLLATION, prefixPattern } from '@/lib/search';
+import { requireAdmin } from '@/lib/auth';
 
 export async function GET(request) {
   try {
@@ -50,6 +51,11 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
+    const auth = requireAdmin(request);
+    if (!auth.ok) {
+      return Response.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
     await connectDB();
     const body = await request.json();
 

@@ -45,7 +45,7 @@ export default function TrustSection() {
           ].map((item, i) => (
             <div
               key={i}
-              className={`group relative overflow-hidden rounded-lg border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md`}
+              className={`group relative overflow-hidden rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md`}
             >
               <div className={`absolute inset-0 bg-gradient-to-br ${item.grad} opacity-0 transition-opacity duration-300 group-hover:opacity-100`} />
               <div className="relative flex items-start gap-4">

@@ -1,33 +1,20 @@
 import connectDB from '@/lib/db';
 import Order from '@/models/Order';
-import jwt from 'jsonwebtoken';
+import { requireAdmin } from '@/lib/auth';
+import { rateLimit, tooManyResponse } from '@/lib/rate-limit';
 import { ObjectId } from 'mongodb';
-
-function getTokenFromHeader(request) {
-  const authHeader = request.headers.get('authorization');
-  if (!authHeader || !authHeader.startsWith('Bearer ')) return null;
-  return authHeader.split(' ')[1];
-}
 
 export async function PUT(request, { params }) {
   try {
+    const auth = requireAdmin(request);
+    if (!auth.ok) {
+      return Response.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
+    const limited = rateLimit({ key: `refund-action:${auth.payload.userId}`, limit: 60, windowMs: 60 * 1000 });
+    if (!limited.ok) return tooManyResponse(limited);
+
     await connectDB();
-
-    const token = getTokenFromHeader(request);
-    if (!token) {
-      return Response.json(
-        { success: false, message: 'Not authenticated' },
-        { status: 401 }
-      );
-    }
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    if (decoded.role !== 'admin') {
-      return Response.json(
-        { success: false, message: 'Access denied' },
-        { status: 403 }
-      );
-    }
 
     const { id } = await params;
 
@@ -43,6 +30,13 @@ export async function PUT(request, { params }) {
     if (!action || !['approve', 'reject'].includes(action)) {
       return Response.json(
         { success: false, message: 'Action must be approve or reject' },
+        { status: 400 }
+      );
+    }
+
+    if (note !== undefined && (typeof note !== 'string' || note.length > 500)) {
+      return Response.json(
+        { success: false, message: 'Note must be a string of at most 500 characters' },
         { status: 400 }
       );
     }

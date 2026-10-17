@@ -81,7 +81,11 @@ export default function AnalyticsPage() {
         ordersPage: String(ordersPage),
         ordersLimit: '5',
       });
-      const res = await fetch(`/api/analytics?${params}`);
+      const res = await fetch(`/api/analytics?${params}`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
+        },
+      });
       const json = await res.json();
       if (json.success) setData(json.data);
     } catch (err) {
@@ -244,7 +248,7 @@ export default function AnalyticsPage() {
         {/* Charts Row */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Revenue Area Chart */}
-          <div className="lg:col-span-2 bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+          <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h3 className="text-base font-semibold text-gray-900">সময় অনুযায়ী রাজস্ব</h3>
@@ -321,7 +325,7 @@ export default function AnalyticsPage() {
           </div>
 
           {/* Order Status Pie Chart */}
-          <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
             <div className="mb-4">
                 <h3 className="text-base font-semibold text-gray-900">অর্ডার স্ট্যাটাস</h3>
                 <p className="text-xs text-gray-500 mt-0.5">স্ট্যাটাস অনুযায়ী বন্টন</p>
@@ -370,7 +374,7 @@ export default function AnalyticsPage() {
         {/* Second Row */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Category Bar Chart */}
-          <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
             <div className="mb-4">
                 <h3 className="text-base font-semibold text-gray-900">ক্যাটাগরি অনুযায়ী পণ্য</h3>
                 <p className="text-xs text-gray-500 mt-0.5">ক্যাটাগরি অনুযায়ী ইনভেন্টরি বন্টন</p>
@@ -412,7 +416,7 @@ export default function AnalyticsPage() {
           </div>
 
           {/* Recent Orders with Pagination */}
-          <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm flex flex-col">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col">
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h3 className="text-base font-semibold text-gray-900">সাম্প্রতিক অর্ডার</h3>

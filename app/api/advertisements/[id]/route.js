@@ -2,6 +2,7 @@ import connectDB from '@/lib/db';
 import Advertisement from '@/models/Advertisement';
 import { invalidateAdvertisements } from '@/lib/cache';
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/auth';
 
 export async function GET(request, { params }) {
   try {
@@ -27,6 +28,11 @@ export async function GET(request, { params }) {
 
 export async function PUT(request, { params }) {
   try {
+    const auth = requireAdmin(request);
+    if (!auth.ok) {
+      return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
     await connectDB();
     const { id } = await params;
     const body = await request.json();
@@ -60,6 +66,11 @@ export async function PUT(request, { params }) {
 
 export async function DELETE(request, { params }) {
   try {
+    const auth = requireAdmin(request);
+    if (!auth.ok) {
+      return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
     await connectDB();
     const { id } = await params;
     const advertisement = await Advertisement.findByIdAndDelete(id);

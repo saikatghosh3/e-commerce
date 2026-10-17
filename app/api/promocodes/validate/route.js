@@ -1,17 +1,25 @@
 import connectDB from '@/lib/db';
 import PromoCode from '@/models/PromoCode';
+import { rateLimit, getClientIp, tooManyResponse } from '@/lib/rate-limit';
+import { promoValidateSchema, validate, validationResponse } from '@/lib/validate';
 
 export async function POST(request) {
   try {
-    await connectDB();
-    const { code, orderAmount } = await request.json();
+    const limited = rateLimit({ key: `promo-validate:${getClientIp(request)}`, limit: 30, windowMs: 60 * 1000 });
+    if (!limited.ok) return tooManyResponse(limited);
 
-    if (!code) {
-      return Response.json(
-        { success: false, message: 'Promo code is required' },
-        { status: 400 }
-      );
+    await connectDB();
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return validationResponse('Invalid request body');
     }
+
+    const parsed = validate(promoValidateSchema, body);
+    if (!parsed.ok) return validationResponse(parsed.message);
+
+    const { code, orderAmount } = parsed.data;
 
     const promo = await PromoCode.findOne({ code: code.toUpperCase().trim() });
 

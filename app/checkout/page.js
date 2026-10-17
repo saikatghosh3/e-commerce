@@ -190,7 +190,7 @@
 //             ফিরে যান
 //           </button>
 
-//           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
+//           <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-12 text-center">
 //             <div className="inline-flex items-center justify-center w-20 h-20 bg-orange-50 rounded-full mb-6">
 //               <Package size={40} className="text-orange-600" />
 //             </div>
@@ -242,7 +242,7 @@
 //             <form onSubmit={handleSubmit} className="space-y-6">
               
 //               {/* ডেলিভারি তথ্য */}
-//               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 lg:p-7 hover:shadow-md transition-shadow">
+//               <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 lg:p-7 hover:shadow-md transition-shadow">
 //                 <div className="flex items-center gap-3 mb-6 pb-3 border-b border-gray-100">
 //                   <Truck size={24} className="text-orange-600" />
 //                   <h2 className="text-xl lg:text-2xl font-bold text-gray-900">
@@ -317,7 +317,7 @@
 //               </div>
 
 //               {/* পেমেন্ট মেথড */}
-//               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 lg:p-7 hover:shadow-md transition-shadow">
+//               <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 lg:p-7 hover:shadow-md transition-shadow">
 //                 <div className="flex items-center gap-3 mb-6 pb-3 border-b border-gray-100">
 //                   <CreditCard size={24} className="text-orange-600" />
 //                   <h2 className="text-xl lg:text-2xl font-bold text-gray-900">
@@ -388,7 +388,7 @@
 
 //           {/* অর্ডার সামারি সাইডবার */}
 //           <div>
-//             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 lg:p-6 sticky top-24">
+//             <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 lg:p-6 sticky top-24">
 //               <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-6 pb-3 border-b border-gray-100">
 //                 অর্ডার সামারি
 //               </h3>
@@ -815,7 +815,7 @@ export default function CheckoutPage() {
             ফিরে যান
           </button>
 
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
+          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-12 text-center">
             <div className="inline-flex items-center justify-center w-20 h-20 bg-orange-50 rounded-full mb-6">
               <Package size={40} className="text-orange-600" />
             </div>
@@ -897,7 +897,7 @@ export default function CheckoutPage() {
             <form onSubmit={handleSubmit} className="space-y-6">
               
               {/* ডেলিভারি তথ্য */}
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 lg:p-7 hover:shadow-md transition-shadow">
+              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 lg:p-7 hover:shadow-md transition-shadow">
                 <div className="flex items-center gap-3 mb-6 pb-3 border-b border-gray-100">
                   <Truck size={24} className="text-orange-600" />
                   <h2 className="text-xl lg:text-2xl font-bold text-gray-900">
@@ -1000,7 +1000,7 @@ export default function CheckoutPage() {
               </div>
 
               {/* পেমেন্ট মেথড */}
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 lg:p-7 hover:shadow-md transition-shadow">
+              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 lg:p-7 hover:shadow-md transition-shadow">
                 <div className="flex items-center gap-3 mb-6 pb-3 border-b border-gray-100">
                   <CreditCard size={24} className="text-orange-600" />
                   <h2 className="text-xl lg:text-2xl font-bold text-gray-900">
@@ -1071,7 +1071,7 @@ export default function CheckoutPage() {
 
           {/* অর্ডার সামারি সাইডবার */}
           <div>
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 lg:p-6 sticky top-24">
+            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 lg:p-6 sticky top-24">
               <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-6 pb-3 border-b border-gray-100">
                 অর্ডার সামারি
               </h3>

@@ -1,26 +1,30 @@
 import connectDB from '@/lib/db';
 import User from '@/models/User';
-import jwt from 'jsonwebtoken';
+import { signAuthToken } from '@/lib/auth';
+import { rateLimit, getClientIp, tooManyResponse } from '@/lib/rate-limit';
+import { registerSchema, validate, validationResponse } from '@/lib/validate';
 
 export async function POST(request) {
   try {
+    const ip = getClientIp(request);
+    const limited = rateLimit({ key: `register:${ip}`, limit: 3, windowMs: 60 * 60 * 1000 });
+    if (!limited.ok) return tooManyResponse(limited);
+
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return validationResponse('Invalid request body');
+    }
+
+    const parsed = validate(registerSchema, body);
+    if (!parsed.ok) return validationResponse(parsed.message);
+
+    const name = parsed.data.name;
+    const email = parsed.data.email.toLowerCase();
+    const { password } = parsed.data;
+
     await connectDB();
-
-    const { name, email, password, confirmPassword } = await request.json();
-
-    if (!name || !email || !password || !confirmPassword) {
-      return Response.json(
-        { success: false, message: 'All fields are required' },
-        { status: 400 }
-      );
-    }
-
-    if (password !== confirmPassword) {
-      return Response.json(
-        { success: false, message: 'Passwords do not match' },
-        { status: 400 }
-      );
-    }
 
     const existingUser = await User.findOne({ email });
 
@@ -39,10 +43,9 @@ export async function POST(request) {
 
     await user.save();
 
-    const token = jwt.sign(
-      { userId: user._id, email: user.email },
-      process.env.JWT_SECRET,
-      { expiresIn: '7d' }
+    const token = signAuthToken(
+      { userId: user._id, email: user.email, role: user.role },
+      '7d'
     );
 
     return Response.json(
@@ -62,7 +65,7 @@ export async function POST(request) {
   } catch (error) {
     console.error('Registration error:', error);
     return Response.json(
-      { success: false, message: error.message },
+      { success: false, message: 'Something went wrong. Please try again.' },
       { status: 500 }
     );
   }

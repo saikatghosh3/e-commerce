@@ -70,17 +70,17 @@ export default function Footer() {
   const logoSrc = (s.logo && s.logo.trim()) ? s.logo : '/images/logoEliteStore.jpg';
 
   return (
-    <footer className="bg-slate-950 text-slate-100 relative overflow-hidden">
+    <footer className="bg-gradient-to-b from-stone-900 to-stone-950 text-stone-100 relative overflow-hidden">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-orange-500/40 to-transparent" />
       <div className="pointer-events-none absolute -top-40 right-0 h-96 w-96 rounded-full bg-orange-600/10 blur-3xl"></div>
-      <div className="pointer-events-none absolute -bottom-40 left-0 h-96 w-96 rounded-full bg-slate-600/10 blur-3xl"></div>
+      <div className="pointer-events-none absolute -bottom-40 left-0 h-96 w-96 rounded-full bg-stone-600/10 blur-3xl"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-14 pb-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-10 mb-12">
+        <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-x-6 gap-y-10 sm:gap-10 mb-12">
           {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-1">
+          <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="flex items-center space-x-2.5 mb-4">
-              <div className="w-11 h-11 rounded-full overflow-hidden flex-shrink-0 shadow-md bg-slate-800 ring-1 ring-white/10">
+              <div className="w-11 h-11 rounded-full overflow-hidden flex-shrink-0 shadow-md bg-stone-800 ring-1 ring-white/10">
                 <img
                   src={logoSrc}
                   alt={s.siteName || 'Logo'}
@@ -99,7 +99,7 @@ export default function Footer() {
                 {s.siteName || s.siteNameEnglish || 'Elite Store'}
               </span>
             </Link>
-            <p className="text-slate-400 text-sm mb-5 leading-relaxed max-w-xs">
+            <p className="text-stone-400 text-sm mb-5 leading-relaxed max-w-xs">
               {s.tagline || 'প্রিমিয়াম মানের পণ্য এবং অসাধারণ শপিং অভিজ্ঞতার গন্তব্য।'}
             </p>
             {socials.length > 0 && (
@@ -110,7 +110,7 @@ export default function Footer() {
                     href={url}
                     target="_blank"
                     rel="noreferrer"
-                    className="h-10 w-10 rounded-full bg-white/5 ring-1 ring-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:bg-orange-600 hover:ring-orange-600 transition-all duration-300 hover:-translate-y-0.5"
+                    className="h-10 w-10 rounded-full bg-white/5 ring-1 ring-white/10 flex items-center justify-center text-stone-400 hover:text-white hover:bg-orange-600 hover:ring-orange-600 transition-all duration-300 hover:-translate-y-0.5"
                     aria-label={platform}
                   >
                     <Icon size={18} />
@@ -126,7 +126,7 @@ export default function Footer() {
               কেনাকাটা
               <span className="mt-2 block w-8 h-0.5 bg-orange-500 rounded-full"></span>
             </h4>
-            <ul className="space-y-3 text-sm text-slate-400">
+            <ul className="space-y-3 text-sm text-stone-400">
               {shopLinks.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -147,7 +147,7 @@ export default function Footer() {
                 জনপ্রিয় ক্যাটাগরি
                 <span className="mt-2 block w-8 h-0.5 bg-orange-500 rounded-full"></span>
               </h4>
-              <ul className="space-y-3 text-sm text-slate-400">
+              <ul className="space-y-3 text-sm text-stone-400">
                 {topCategories.map((cat) => (
                   <li key={cat._id}>
                     <Link
@@ -168,7 +168,7 @@ export default function Footer() {
               সহায়তা ও তথ্য
               <span className="mt-2 block w-8 h-0.5 bg-orange-500 rounded-full"></span>
             </h4>
-            <ul className="space-y-3 text-sm text-slate-400">
+            <ul className="space-y-3 text-sm text-stone-400">
               {supportLinks.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -188,7 +188,7 @@ export default function Footer() {
               যোগাযোগ
               <span className="mt-2 block w-8 h-0.5 bg-orange-500 rounded-full"></span>
             </h4>
-            <ul className="space-y-4 text-sm text-slate-400">
+            <ul className="space-y-4 text-sm text-stone-400">
               {s.address && (
                 <li className="flex items-start gap-3">
                   <MapPin size={17} className="text-orange-500 mt-0.5 shrink-0" />
@@ -222,7 +222,7 @@ export default function Footer() {
         </div>
 
         {/* Trust bar */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 py-6 mb-8 border-y border-slate-800/80">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 py-6 mb-8 border-y border-white/10">
           {trustItems.map(({ icon: Icon, title, desc }) => (
             <div key={title} className="flex items-center gap-3">
               <span className="h-10 w-10 rounded-xl bg-orange-600/10 ring-1 ring-orange-500/20 flex items-center justify-center shrink-0">
@@ -230,7 +230,7 @@ export default function Footer() {
               </span>
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-white leading-tight">{title}</p>
-                <p className="text-xs text-slate-500 mt-0.5 truncate">{desc}</p>
+                <p className="text-xs text-stone-500 mt-0.5 truncate">{desc}</p>
               </div>
             </div>
           ))}
@@ -238,19 +238,19 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-          <p className="text-slate-500 text-sm order-3 md:order-1">
+          <p className="text-stone-500 text-sm order-3 md:order-1">
             {s.copyright || `© ${new Date().getFullYear()} ইলিট স্টোর। সকল অধিকার সংরক্ষিত।`}
           </p>
-          <div className="flex items-center gap-6 text-sm text-slate-500 order-1 md:order-2">
+          <div className="flex items-center gap-6 text-sm text-stone-500 order-1 md:order-2">
             <Link href="/privacy-policy" className="hover:text-white transition-colors duration-200">
               গোপনীয়তা নীতি
             </Link>
-            <span className="h-3 w-px bg-slate-700"></span>
+            <span className="h-3 w-px bg-stone-700"></span>
             <Link href="/terms-of-service" className="hover:text-white transition-colors duration-200">
               শর্তাবলী
             </Link>
           </div>
-          <p className="text-slate-500 text-sm order-2 md:order-3">
+          <p className="text-stone-500 text-sm order-2 md:order-3">
             {s.footerTagline || 'দ্বারা পরিচালিত'}
           </p>
         </div>

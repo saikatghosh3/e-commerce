@@ -1,40 +1,36 @@
 import connectDB from '@/lib/db';
 import Order from '@/models/Order';
-import jwt from 'jsonwebtoken';
+import { getAuthPayload, authErrorResponse } from '@/lib/auth';
+import { rateLimit, tooManyResponse } from '@/lib/rate-limit';
+import { orderRequestSchema, validate, validationResponse } from '@/lib/validate';
 import { ObjectId } from 'mongodb';
 
 export async function POST(request) {
   try {
+    const auth = getAuthPayload(request);
+    if (!auth.ok) return authErrorResponse(auth);
+
+    const limited = rateLimit({ key: `cancel:${auth.payload.userId}`, limit: 10, windowMs: 60 * 60 * 1000 });
+    if (!limited.ok) return tooManyResponse(limited);
+
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return validationResponse('Invalid request body');
+    }
+
+    const parsed = validate(orderRequestSchema, body);
+    if (!parsed.ok) return validationResponse(parsed.message);
+
+    const { orderId, reason } = parsed.data;
+
     await connectDB();
 
-    const authHeader = request.headers.get('authorization');
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return Response.json(
-        { success: false, message: 'Not authenticated' },
-        { status: 401 }
-      );
-    }
-
-    const token = authHeader.split(' ')[1];
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-    const { orderId, reason } = await request.json();
-
-    if (!orderId || !reason) {
-      return Response.json(
-        { success: false, message: 'Order ID and reason are required' },
-        { status: 400 }
-      );
-    }
-
-    if (!ObjectId.isValid(orderId)) {
-      return Response.json(
-        { success: false, message: 'Invalid order ID' },
-        { status: 400 }
-      );
-    }
-
-    const order = await Order.findOne({ _id: new ObjectId(orderId), userId: new ObjectId(decoded.userId) });
+    const order = await Order.findOne({
+      _id: new ObjectId(orderId),
+      userId: new ObjectId(auth.payload.userId),
+    });
 
     if (!order) {
       return Response.json(
@@ -64,7 +60,7 @@ export async function POST(request) {
   } catch (error) {
     console.error('Cancel order error:', error);
     return Response.json(
-      { success: false, message: error.message },
+      { success: false, message: 'Failed to cancel order' },
       { status: 500 }
     );
   }

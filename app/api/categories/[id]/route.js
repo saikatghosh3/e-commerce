@@ -3,9 +3,15 @@ import Category from '@/models/Category';
 import Product from '@/models/Product';
 import { invalidateCategories, invalidateProducts } from '@/lib/cache';
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/auth';
 
 export async function PUT(request, { params }) {
   try {
+    const auth = requireAdmin(request);
+    if (!auth.ok) {
+      return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
     await connectDB();
     const { id } = await params;
     const body = await request.json();
@@ -75,6 +81,11 @@ export async function PUT(request, { params }) {
 
 export async function DELETE(request, { params }) {
   try {
+    const auth = requireAdmin(request);
+    if (!auth.ok) {
+      return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
     await connectDB();
     const { id } = await params;
 

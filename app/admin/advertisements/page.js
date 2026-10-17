@@ -185,7 +185,7 @@
 //         <div className="grid grid-cols-1 gap-6 xl:grid-cols-[420px_1fr]">
 //           <form
 //             onSubmit={handleSubmit}
-//             className="self-start rounded-lg border border-gray-100 bg-white p-5 shadow-sm"
+//             className="self-start rounded-lg border border-slate-200 bg-white p-5 shadow-sm"
 //           >
 //             <div className="mb-5 flex items-center justify-between gap-3">
 //               <div className="flex items-center gap-2">
@@ -313,7 +313,7 @@
 //                 </label>
 
 //                 {formData.image && (
-//                   <div className="mt-3 overflow-hidden rounded-lg border border-gray-100 bg-gray-50">
+//                   <div className="mt-3 overflow-hidden rounded-lg border border-slate-200 bg-gray-50">
 //                     <img
 //                       src={formData.image}
 //                       alt="Advertisement preview"
@@ -334,7 +334,7 @@
 //             </div>
 //           </form>
 
-//           <div className="rounded-lg border border-gray-100 bg-white shadow-sm">
+//           <div className="rounded-lg border border-slate-200 bg-white shadow-sm">
 //             {loading ? (
 //               <div className="flex h-64 items-center justify-center">
 //                 <Loader2 className="animate-spin text-orange-600" size={30} />
@@ -553,7 +553,8 @@ export default function AdvertisementsPage() {
           method: editingId ? 'PUT' : 'POST',
           headers: {
             'Content-Type': 'application/json',
-          }  ,
+            Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
+          },
           body: JSON.stringify(formData),
         }
       );
@@ -584,6 +585,9 @@ export default function AdvertisementsPage() {
     try {
       const response = await fetch(`/api/advertisements/${id}`, {
         method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
+        },
       });
       const data = await response.json();
 
@@ -620,7 +624,7 @@ export default function AdvertisementsPage() {
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-[420px_1fr]">
           <form
             onSubmit={handleSubmit}
-            className="self-start rounded-lg border border-gray-100 bg-white p-5 shadow-sm"
+            className="self-start rounded-lg border border-slate-200 bg-white p-5 shadow-sm"
           >
             <div className="mb-5 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
@@ -748,7 +752,7 @@ export default function AdvertisementsPage() {
                 </label>
 
                 {formData.image && (
-                  <div className="mt-3 overflow-hidden rounded-lg border border-gray-100 bg-gray-50">
+                  <div className="mt-3 overflow-hidden rounded-lg border border-slate-200 bg-gray-50">
                     <img
                       src={formData.image}
                       alt="Advertisement preview"
@@ -769,7 +773,7 @@ export default function AdvertisementsPage() {
             </div>
           </form>
 
-          <div className="rounded-lg border border-gray-100 bg-white shadow-sm">
+          <div className="rounded-lg border border-slate-200 bg-white shadow-sm">
             {loading ? (
               <div className="flex h-64 items-center justify-center">
                 <Loader2 className="animate-spin text-orange-600" size={30} />

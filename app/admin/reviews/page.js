@@ -85,7 +85,10 @@ export default function AdminReviewsPage() {
     try {
       const res = await fetch(`/api/reviews/${reviewId}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
+        },
         body: JSON.stringify({ approved: !currentApproved }),
       });
       const data = await res.json();
@@ -102,7 +105,12 @@ export default function AdminReviewsPage() {
 
   const handleDelete = async (reviewId) => {
     try {
-      const res = await fetch(`/api/reviews/${reviewId}`, { method: 'DELETE' });
+      const res = await fetch(`/api/reviews/${reviewId}`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
+        },
+      });
       const data = await res.json();
       if (data.success) {
         showSuccess('Review deleted successfully');
@@ -125,7 +133,10 @@ export default function AdminReviewsPage() {
     try {
       const res = await fetch('/api/reviews', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
+        },
         body: JSON.stringify(addForm),
       });
       const data = await res.json();
@@ -148,7 +159,10 @@ export default function AdminReviewsPage() {
     try {
       const res = await fetch(`/api/reviews/${editingReview.reviewId}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
+        },
         body: JSON.stringify(editForm),
       });
       const data = await res.json();

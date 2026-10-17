@@ -41,7 +41,7 @@ export default function TermsOfServicePage() {
           <div className="space-y-5">
             
             {/* শর্ত ১ */}
-            <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-start gap-3">
                 <div className="bg-orange-100 rounded-lg w-8 h-8 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <span className="text-orange-700 font-bold">১</span>
@@ -57,7 +57,7 @@ export default function TermsOfServicePage() {
             </div>
 
             {/* শর্ত ২ */}
-            <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-start gap-3">
                 <div className="bg-orange-100 rounded-lg w-8 h-8 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <span className="text-orange-700 font-bold">২</span>
@@ -73,7 +73,7 @@ export default function TermsOfServicePage() {
             </div>
 
             {/* শর্ত ৩ */}
-            <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-start gap-3">
                 <div className="bg-orange-100 rounded-lg w-8 h-8 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <span className="text-orange-700 font-bold">৩</span>
@@ -89,7 +89,7 @@ export default function TermsOfServicePage() {
             </div>
 
             {/* শর্ত ৪ */}
-            <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-start gap-3">
                 <div className="bg-orange-100 rounded-lg w-8 h-8 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <span className="text-orange-700 font-bold">৪</span>
@@ -105,7 +105,7 @@ export default function TermsOfServicePage() {
             </div>
 
             {/* শর্ত ৫ */}
-            <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-start gap-3">
                 <div className="bg-orange-100 rounded-lg w-8 h-8 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <span className="text-orange-700 font-bold">৫</span>
@@ -121,7 +121,7 @@ export default function TermsOfServicePage() {
             </div>
 
             {/* শর্ত ৬ */}
-            <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-start gap-3">
                 <div className="bg-orange-100 rounded-lg w-8 h-8 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <span className="text-orange-700 font-bold">৬</span>

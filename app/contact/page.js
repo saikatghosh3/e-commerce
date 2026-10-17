@@ -136,7 +136,7 @@ export default async function ContactPage() {
           </div>
 
           {/* ব্যবসায়িক সময় */}
-          <div className="bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
+          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
             <div className="flex items-center gap-3 mb-3">
               <i className="fas fa-clock text-orange-600 text-xl"></i>
               <h4 className="font-bold text-slate-800">কল সেন্টার খোলার সময়</h4>

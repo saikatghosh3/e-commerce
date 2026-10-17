@@ -112,6 +112,11 @@
     @apply bg-background text-foreground;
     overflow-x: clip;
   }
+  /* All interactive buttons show pointer cursor across the site */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
   /* Image drag prevention — kono picture drag/drop kora jabe na */
   img {
     -webkit-user-drag: none;

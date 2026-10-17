@@ -98,7 +98,7 @@ export default function FAQPage() {
             {faqs.map((faq, index) => (
               <div 
                 key={index} 
-                className="border border-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all"
+                className="border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all"
               >
                 <button
                   onClick={() => toggleFAQ(index)}

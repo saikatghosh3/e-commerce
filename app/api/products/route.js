@@ -66,6 +66,7 @@ import Product from '@/models/Product';
 import { invalidateProducts } from '@/lib/cache';
 import { CI_COLLATION, prefixPattern } from '@/lib/search';
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/auth';
 
 export async function GET(request) {
   try {
@@ -140,6 +141,11 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
+    const auth = requireAdmin(request);
+    if (!auth.ok) {
+      return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
     await connectDB();
     const body = await request.json();
 

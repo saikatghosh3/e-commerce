@@ -94,7 +94,7 @@ export default function ReturnPolicyPage() {
           </div>
 
           {/* Non-returnable Items */}
-          <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+          <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
             <div className="flex items-start gap-3">
               <div className="bg-red-100 rounded-xl w-10 h-10 flex items-center justify-center flex-shrink-0">
                 <i className="fas fa-ban text-red-500"></i>
@@ -123,7 +123,7 @@ export default function ReturnPolicyPage() {
           </div>
 
           {/* Damaged */}
-          <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+          <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
             <div className="flex items-start gap-3">
               <div className="bg-amber-100 rounded-xl w-10 h-10 flex items-center justify-center flex-shrink-0">
                 <i className="fas fa-triangle-exclamation text-amber-600"></i>

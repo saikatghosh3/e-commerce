@@ -3,6 +3,7 @@ import Category from '@/models/Category';
 import Product from '@/models/Product';
 import { invalidateCategories } from '@/lib/cache';
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/auth';
 
 async function createCategoriesFromProducts() {
   const existingCount = await Category.countDocuments();
@@ -48,6 +49,11 @@ export async function GET() {
 
 export async function POST(request) {
   try {
+    const auth = requireAdmin(request);
+    if (!auth.ok) {
+      return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
     await connectDB();
     const body = await request.json();
     const name = body.name?.trim();

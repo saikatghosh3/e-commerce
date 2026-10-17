@@ -149,7 +149,7 @@ function ProductsPageContent({ initialProducts, initialPagination, serverCategor
             {showMobileFilters && (
               <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm lg:hidden" onClick={() => setShowMobileFilters(false)} />
             )}
-            <div className={`${showMobileFilters ? 'fixed right-0 top-0 h-full w-80 bg-white shadow-2xl overflow-y-auto z-50' : 'relative'} lg:relative lg:w-full lg:shadow-none lg:bg-transparent lg:overflow-visible transition-transform duration-300 ease-in-out`}>
+            <div className={`${showMobileFilters ? 'fixed right-0 top-0 h-full w-80 bg-white shadow-2xl overflow-y-auto z-50' : 'relative'} lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:w-full lg:shadow-none lg:bg-transparent transition-transform duration-300 ease-in-out`}>
               {showMobileFilters && (
                 <div className="sticky top-0 z-10 bg-white border-b border-slate-200 p-5 flex justify-between items-center lg:hidden">
                   <div className="flex items-center gap-3">
@@ -164,7 +164,7 @@ function ProductsPageContent({ initialProducts, initialPagination, serverCategor
                 </div>
               )}
               <div className="p-5 lg:p-0 space-y-6">
-                <div className="bg-white rounded-lg shadow-sm border border-slate-200/60 overflow-hidden">
+                <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
                   <div className="p-5 pb-4 border-b border-slate-100">
                     <div className="flex items-center gap-3">
                       <div className="p-2 bg-orange-50 rounded-xl">
@@ -186,7 +186,7 @@ function ProductsPageContent({ initialProducts, initialPagination, serverCategor
                     ))}
                   </div>
                 </div>
-                <div className="bg-white rounded-lg shadow-sm border border-slate-200/60 overflow-hidden">
+                <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
                   <div className="p-5 pb-4 border-b border-slate-100">
                     <div className="flex items-center gap-3">
                       <div className="p-2 bg-orange-50 rounded-xl">
@@ -221,7 +221,7 @@ function ProductsPageContent({ initialProducts, initialPagination, serverCategor
 
           <div className="flex-1 min-w-0">
             <div className="lg:hidden mb-6">
-              <button onClick={() => setShowMobileFilters(true)} className="w-full flex items-center justify-center gap-2 bg-white px-5 py-3.5 rounded-lg shadow-sm border border-slate-200/60 text-slate-700 font-medium hover:bg-slate-50 transition-all active:scale-[0.98]">
+              <button onClick={() => setShowMobileFilters(true)} className="w-full flex items-center justify-center gap-2 bg-white px-5 py-3.5 rounded-lg shadow-sm border border-slate-200 text-slate-700 font-medium hover:bg-slate-50 transition-all active:scale-[0.98]">
                 <Filter size={18} className="text-orange-600" />
                 ফিল্টার ও সার্চ
                 {hasActiveFilters && <span className="w-2 h-2 bg-orange-600 rounded-full" />}
@@ -261,7 +261,7 @@ function ProductsPageContent({ initialProducts, initialPagination, serverCategor
                 )}
               </>
             ) : (
-              <div className="text-center py-20 bg-white rounded-lg border border-slate-200/60 shadow-sm">
+              <div className="text-center py-20 bg-white rounded-lg border border-slate-200 shadow-sm">
                 <div className="max-w-md mx-auto">
                   <Search size={48} className="mx-auto text-slate-300 mb-4" />
                   <h3 className="text-xl font-semibold text-slate-800 mb-2">কোন পণ্য পাওয়া যায়নি</h3>
@@ -289,7 +289,7 @@ export default function ProductsClient({ initialProducts, initialPagination, ser
               {Array.from({ length: 6 }).map((_, i) => (
                 <div
                   key={i}
-                  className="overflow-hidden rounded-lg border border-slate-200/80 bg-white shadow-sm"
+                  className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm"
                 >
                   <div className="aspect-square w-full animate-shimmer bg-slate-100" />
                   <div className="space-y-2.5 p-4">

@@ -45,7 +45,7 @@ export default function DeliveryInfoPage() {
 
           {/* Delivery Time */}
           <div className="space-y-5">
-            <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-start gap-3">
                 <div className="bg-orange-100 rounded-xl w-10 h-10 flex items-center justify-center flex-shrink-0">
                   <i className="fas fa-clock text-orange-600"></i>
@@ -95,7 +95,7 @@ export default function DeliveryInfoPage() {
             </div>
 
             {/* Shipping Charge Table */}
-            <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-start gap-3">
                 <div className="bg-orange-100 rounded-xl w-10 h-10 flex items-center justify-center flex-shrink-0">
                   <i className="fas fa-hand-holding-dollar text-orange-600"></i>
@@ -134,7 +134,7 @@ export default function DeliveryInfoPage() {
             </div>
 
             {/* Tracking */}
-            <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-start gap-3">
                 <div className="bg-green-100 rounded-xl w-10 h-10 flex items-center justify-center flex-shrink-0">
                   <i className="fas fa-search-location text-green-600"></i>
@@ -164,7 +164,7 @@ export default function DeliveryInfoPage() {
             </div>
 
             {/* Important Notes */}
-            <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-start gap-3">
                 <div className="bg-amber-100 rounded-xl w-10 h-10 flex items-center justify-center flex-shrink-0">
                   <i className="fas fa-clipboard-check text-amber-600"></i>
@@ -198,7 +198,7 @@ export default function DeliveryInfoPage() {
             </div>
 
             {/* COD */}
-            <div className="border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div className="border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
               <div className="flex items-start gap-3">
                 <div className="bg-teal-100 rounded-xl w-10 h-10 flex items-center justify-center flex-shrink-0">
                   <i className="fas fa-hand-holding-usd text-teal-600"></i>

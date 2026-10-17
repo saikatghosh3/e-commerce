@@ -169,7 +169,7 @@ export default function CartPage() {
         </div>
 
         {cartItems.length === 0 ? (
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
+          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-12 text-center">
             <div className="inline-flex items-center justify-center w-24 h-24 bg-orange-50 rounded-full mb-6">
               <ShoppingBag size={48} className="text-orange-600" />
             </div>
@@ -188,7 +188,7 @@ export default function CartPage() {
             
             {/* কার্ট আইটেম */}
             <div className="lg:col-span-2">
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                 {cartItems.map((item, index) => {
                   const product = products[item.productId];
                   if (!product) return null;
@@ -288,7 +288,7 @@ export default function CartPage() {
 
             {/* অর্ডার সামারি */}
             <div>
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sticky top-24">
+              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sticky top-24">
                 <h3 className="text-xl font-bold text-gray-900 mb-6 pb-3 border-b border-gray-100">
                   অর্ডার সামারি
                 </h3>
@@ -330,20 +330,20 @@ export default function CartPage() {
                   </span>
                 </div>
 
-                <button
-                  onClick={() => router.push('/checkout')}
-                  className="w-full bg-gradient-to-r from-orange-600 to-orange-700 text-white py-3.5 rounded-xl font-bold hover:from-orange-700 hover:to-orange-800 transition-all duration-200 shadow-md hover:shadow-lg"
+                <Link
+                  href="/checkout"
+                  className="block w-full text-center bg-gradient-to-r from-orange-600 to-orange-700 text-white py-3.5 rounded-xl font-bold hover:from-orange-700 hover:to-orange-800 transition-all duration-200 shadow-md hover:shadow-lg"
                 >
                   <CreditCard className="inline mr-2" size={18} />
                   চেকআউটে যান
-                </button>
+                </Link>
 
-                <button
-                  onClick={() => router.push('/products')}
-                  className="w-full mt-3 border-2 border-gray-200 text-gray-700 py-3.5 rounded-xl font-semibold hover:bg-gray-50 hover:border-orange-200 transition-all duration-200"
+                <Link
+                  href="/products"
+                  className="block w-full mt-3 text-center border-2 border-gray-200 text-gray-700 py-3.5 rounded-xl font-semibold hover:bg-gray-50 hover:border-orange-200 transition-all duration-200"
                 >
                   আরও কেনাকাটা করুন
-                </button>
+                </Link>
 
                 {/* প্রোমো কোড */}
                 <div className="mt-6 pt-6 border-t border-gray-100">

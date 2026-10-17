@@ -2,8 +2,16 @@
 
 import { useEffect, useState } from 'react';
 import AdminLayout from '@/components/AdminLayout';
-import { Save, Upload, Loader2 } from 'lucide-react';
+import { Save, Upload, Loader2, Plus } from 'lucide-react';
 import { showSuccess, showError } from '@/components/ToastUtils';
+
+const DEFAULT_HERO_SLIDES = [
+  { image: '/images/hero1.png', alt: 'প্রথম হিরো ব্যানার' },
+  { image: '/images/heo2.png', alt: 'দ্বিতীয় হিরো ব্যানার' },
+  { image: '/images/vegetables.jpg', alt: 'তৃতীয় হিরো ব্যানার' },
+];
+
+const DEFAULT_HERO_SIDE_IMAGE = '/images/Badam milk.jpg';
 
 export default function AdminSettingsPage() {
   const [loading, setLoading] = useState(true);
@@ -31,6 +39,8 @@ export default function AdminSettingsPage() {
     copyright: '',
     footerTagline: '',
     favicon: '',
+    heroSlides: DEFAULT_HERO_SLIDES.map((slide) => ({ ...slide })),
+    heroSideImage: DEFAULT_HERO_SIDE_IMAGE,
   });
 
   useEffect(() => {
@@ -65,6 +75,14 @@ export default function AdminSettingsPage() {
           copyright: s.copyright || '',
           footerTagline: s.footerTagline || '',
           favicon: s.favicon || '',
+          heroSlides:
+            Array.isArray(s.heroSlides) && s.heroSlides.length > 0
+              ? s.heroSlides.map((slide) => ({
+                  image: slide?.image || '',
+                  alt: slide?.alt || '',
+                }))
+              : DEFAULT_HERO_SLIDES.map((slide) => ({ ...slide })),
+          heroSideImage: s.heroSideImage || DEFAULT_HERO_SIDE_IMAGE,
         });
       }
     } catch (err) {
@@ -124,13 +142,83 @@ export default function AdminSettingsPage() {
     }
   };
 
+  const handleSlideChange = (index, field, value) => {
+    setForm((prev) => {
+      const slides = prev.heroSlides.map((slide, i) =>
+        i === index ? { ...slide, [field]: value } : slide
+      );
+      return { ...prev, heroSlides: slides };
+    });
+  };
+
+  const handleSlideUpload = async (e, index) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append('image', file);
+      const res = await fetch('/api/upload', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (data.success) {
+        handleSlideChange(index, 'image', data.url);
+        showSuccess('Slide image uploaded');
+      } else {
+        showError(data.message || 'Upload failed');
+      }
+    } catch (err) {
+      showError('Upload failed');
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const addSlide = () => {
+    setForm((prev) => ({
+      ...prev,
+      heroSlides: [...prev.heroSlides, { image: '', alt: '' }],
+    }));
+  };
+
+  const removeSlide = (index) => {
+    setForm((prev) => ({
+      ...prev,
+      heroSlides: prev.heroSlides.filter((_, i) => i !== index),
+    }));
+  };
+
+  const handleSideImageUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append('image', file);
+      const res = await fetch('/api/upload', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (data.success) {
+        setForm((prev) => ({ ...prev, heroSideImage: data.url }));
+        showSuccess('Side banner uploaded');
+      } else {
+        showError(data.message || 'Upload failed');
+      }
+    } catch (err) {
+      showError('Upload failed');
+    } finally {
+      setUploading(false);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSaving(true);
     try {
       const res = await fetch('/api/settings', {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${localStorage.getItem('adminToken')}`,
+        },
         body: JSON.stringify(form),
       });
       const data = await res.json();
@@ -241,6 +329,100 @@ export default function AdminSettingsPage() {
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Description / Meta Description (English)</label>
               <textarea name="description" value={form.description} onChange={handleChange} rows={2} className="w-full px-3 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-500 outline-none text-sm resize-none" />
+            </div>
+          </div>
+
+          {/* Hero Section */}
+          <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-5">
+            <h2 className="text-lg font-semibold text-gray-900 border-b border-gray-100 pb-3">Hero Section</h2>
+            <p className="text-xs text-gray-400 -mt-2">
+              Homepage hero slider images. Recommended: landscape ratio (e.g. 1200×500). Changes appear after saving.
+            </p>
+
+            <div className="space-y-4">
+              {form.heroSlides.map((slide, index) => (
+                <div key={index} className="flex items-start gap-4 rounded-lg border border-gray-200 bg-gray-50/50 p-4">
+                  <div className="flex h-24 w-40 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-white">
+                    {slide.image ? (
+                      <img src={slide.image} alt="" className="h-full w-full object-cover" />
+                    ) : (
+                      <Upload size={20} className="text-gray-400" />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <label className="block text-sm font-medium text-gray-700">Alt Text (Bengali)</label>
+                    <input
+                      value={slide.alt}
+                      onChange={(e) => handleSlideChange(index, 'alt', e.target.value)}
+                      placeholder="ছবির বর্ণনা (স্ক্রিন রিডার ও SEO-র জন্য)"
+                      className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-500"
+                    />
+                    <div className="flex items-center gap-3">
+                      <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50">
+                        {uploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
+                        {slide.image ? 'Change Image' : 'Upload Image'}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => handleSlideUpload(e, index)}
+                          disabled={uploading}
+                          className="hidden"
+                        />
+                      </label>
+                      {slide.image && (
+                        <button
+                          type="button"
+                          onClick={() => removeSlide(index)}
+                          className="text-xs font-medium text-red-600 hover:text-red-700"
+                        >
+                          Remove Slide
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <span className="mt-1 shrink-0 text-xs font-semibold text-gray-400">#{index + 1}</span>
+                </div>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={addSlide}
+              disabled={form.heroSlides.length >= 6}
+              className="inline-flex items-center gap-2 rounded-lg border border-dashed border-gray-300 px-4 py-2 text-sm font-medium text-gray-600 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <Plus size={16} />
+              Add Slide ({form.heroSlides.length}/6)
+            </button>
+
+            <div className="border-t border-gray-100 pt-5">
+              <label className="block text-sm font-medium text-gray-700 mb-1">Side Banner Image (desktop right column)</label>
+              <div className="flex items-start gap-4">
+                <div className="flex h-24 w-40 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
+                  {form.heroSideImage ? (
+                    <img src={form.heroSideImage} alt="Side banner" className="h-full w-full object-cover" />
+                  ) : (
+                    <Upload size={20} className="text-gray-400" />
+                  )}
+                </div>
+                <div className="flex-1">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50">
+                    {uploading ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
+                    {uploading ? 'Uploading...' : 'Upload Side Banner'}
+                    <input type="file" accept="image/*" onChange={handleSideImageUpload} disabled={uploading} className="hidden" />
+                  </label>
+                  {form.heroSideImage && (
+                    <button
+                      type="button"
+                      onClick={() => setForm((p) => ({ ...p, heroSideImage: '' }))}
+                      className="ml-2 text-sm font-medium text-red-600 hover:text-red-700"
+                    >
+                      Remove
+                    </button>
+                  )}
+                  <p className="mt-1 text-xs text-gray-400">Shown on desktop only. Recommended: portrait/square ratio.</p>
+                </div>
+              </div>
             </div>
           </div>
 

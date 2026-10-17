@@ -111,8 +111,8 @@ export default function Header() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/98 backdrop-blur-md shadow-sm border-b border-slate-200/80'
-          : 'bg-white/98 backdrop-blur-md border-b border-slate-200/80'
+          ? 'bg-white/98 backdrop-blur-md shadow-sm border-b border-slate-200'
+          : 'bg-white/98 backdrop-blur-md border-b border-slate-200'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

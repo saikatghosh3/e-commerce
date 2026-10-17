@@ -2,6 +2,7 @@ import connectDB from '@/lib/db';
 import SiteSetting from '@/models/SiteSetting';
 import { invalidateSettings } from '@/lib/cache';
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/auth';
 
 export async function GET() {
   try {
@@ -18,6 +19,11 @@ export async function GET() {
 
 export async function PUT(request) {
   try {
+    const auth = requireAdmin(request);
+    if (!auth.ok) {
+      return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
     await connectDB();
     const body = await request.json();
 
@@ -32,6 +38,7 @@ export async function PUT(request) {
       'address', 'addressEnglish',
       'facebook', 'twitter', 'instagram', 'linkedin', 'youtube', 'whatsapp',
       'copyright', 'footerTagline', 'favicon',
+      'heroSlides', 'heroSideImage',
     ];
 
     for (const field of allowedFields) {

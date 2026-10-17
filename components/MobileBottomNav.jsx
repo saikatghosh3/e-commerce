@@ -151,7 +151,7 @@ export default function MobileBottomNav() {
                   const subcategories = getSubcategories(category._id);
 
                   return (
-                    <div key={category._id} className="rounded-xl border border-slate-100 p-3">
+                    <div key={category._id} className="rounded-xl border border-slate-200 p-3">
                       <Link
                         href={buildCategoryHref(category.name)}
                         onClick={() => setPanel(null)}

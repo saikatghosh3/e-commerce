@@ -2,6 +2,7 @@ import { randomUUID } from 'crypto';
 import { mkdir, writeFile } from 'fs/promises';
 import path from 'path';
 import sharp from 'sharp';
+import { rateLimit, getClientIp, tooManyResponse } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 
@@ -28,6 +29,9 @@ function sanitizeSvg(svg) {
 
 export async function POST(request) {
   try {
+    const limited = rateLimit({ key: `upload:${getClientIp(request)}`, limit: 30, windowMs: 60 * 60 * 1000 });
+    if (!limited.ok) return tooManyResponse(limited);
+
     const formData = await request.formData();
     const file = formData.get('image');
 

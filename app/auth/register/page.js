@@ -35,13 +35,31 @@ export default function RegisterPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (formData.password !== formData.confirmPassword) {
-      showError('Passwords do not match');
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+
+    if (name.length < 2) {
+      showError('Name must be at least 2 characters');
       return;
     }
-
-    if (formData.password.length < 6) {
-      showError('Password must be at least 6 characters');
+    if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+      showError('Enter a valid email address');
+      return;
+    }
+    if (formData.password.length < 8) {
+      showError('Password must be at least 8 characters');
+      return;
+    }
+    if (!/[a-zA-Z]/.test(formData.password)) {
+      showError('Password must contain at least one letter');
+      return;
+    }
+    if (!/[0-9]/.test(formData.password)) {
+      showError('Password must contain at least one number');
+      return;
+    }
+    if (formData.password !== formData.confirmPassword) {
+      showError('Passwords do not match');
       return;
     }
 
@@ -53,8 +71,13 @@ export default function RegisterPage() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ name, email, password: formData.password, confirmPassword: formData.confirmPassword }),
       });
+
+      if (response.status === 429) {
+        showError('Too many attempts. Please wait a while and try again.');
+        return;
+      }
 
       const data = await response.json();
 
@@ -230,7 +253,7 @@ export default function RegisterPage() {
                     name="password"
                     value={formData.password}
                     onChange={handleInputChange}
-                    placeholder="Minimum 6 characters"
+                    placeholder="Minimum 8 characters"
                     className="w-full rounded-lg border border-gray-300 bg-white py-2.5 pl-11 pr-4 text-sm text-gray-900 placeholder:text-gray-400 transition focus:border-orange-500 focus:outline-none focus:ring-4 focus:ring-orange-500/10"
                     required
                   />

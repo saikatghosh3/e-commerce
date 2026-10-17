@@ -1,33 +1,16 @@
 import connectDB from '@/lib/db';
 import Order from '@/models/Order';
-import jwt from 'jsonwebtoken';
+import { requireAdmin } from '@/lib/auth';
 import { CI_COLLATION, prefixSearchOr } from '@/lib/search';
-
-function getTokenFromHeader(request) {
-  const authHeader = request.headers.get('authorization');
-  if (!authHeader || !authHeader.startsWith('Bearer ')) return null;
-  return authHeader.split(' ')[1];
-}
 
 export async function GET(request) {
   try {
+    const auth = requireAdmin(request);
+    if (!auth.ok) {
+      return Response.json({ success: false, message: auth.message }, { status: auth.status });
+    }
+
     await connectDB();
-
-    const token = getTokenFromHeader(request);
-    if (!token) {
-      return Response.json(
-        { success: false, message: 'Not authenticated' },
-        { status: 401 }
-      );
-    }
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    if (decoded.role !== 'admin') {
-      return Response.json(
-        { success: false, message: 'Access denied' },
-        { status: 403 }
-      );
-    }
 
     const { searchParams } = new URL(request.url);
     const page = Math.max(1, parseInt(searchParams.get('page')) || 1);

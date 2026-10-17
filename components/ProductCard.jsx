@@ -47,7 +47,7 @@
 //   };
 
 //   return (
-//     <div className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-500 group flex flex-col h-full relative">
+//     <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden hover:shadow-xl transition-all duration-500 group flex flex-col h-full relative">
 //       {/* ইমেজ সেকশন */}
 //       <div className="relative aspect-square overflow-hidden bg-gray-50">
 //         <Image
@@ -185,8 +185,8 @@ export default function ProductCard({ product, priority = false, variant = 'defa
   return (
     <div className={`group relative flex h-full overflow-hidden rounded-lg border bg-white shadow-sm transition-all duration-300 hover:shadow-md ${
       isHorizontal
-        ? 'flex-row border-slate-100 hover:border-orange-200'
-        : 'flex-col border-slate-200/80 hover:border-slate-300'
+        ? 'flex-row border-slate-200 hover:border-orange-200'
+        : 'flex-col border-slate-200 hover:border-slate-300'
     }`}>
       {/* ইমেজ সেকশন */}
       <div className={`relative overflow-hidden bg-slate-50/50 ${
@@ -285,7 +285,7 @@ export default function ProductCard({ product, priority = false, variant = 'defa
             <>
               <Link
                 href={`/products/${product?._id}`}
-                className="flex flex-1 items-center justify-center gap-1.5 rounded-md border border-slate-200/60 bg-slate-50 px-2.5 py-2 text-xs font-medium text-slate-700 transition-all duration-300 hover:border-orange-200 hover:bg-orange-50 hover:text-orange-600 sm:px-3 sm:py-2.5 sm:text-sm"
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-medium text-slate-700 transition-all duration-300 hover:border-orange-200 hover:bg-orange-50 hover:text-orange-600 sm:px-3 sm:py-2.5 sm:text-sm"
               >
                 <Eye size={16} className="shrink-0 opacity-80" />
                 <span>বিস্তারিত</span>
