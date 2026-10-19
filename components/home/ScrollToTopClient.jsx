@@ -40,7 +40,7 @@ export default function ScrollToTopClient() {
       {isVisible && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-6 z-[9999] group w-14 h-14 rounded-full shadow-2xl overflow-hidden transition-all duration-300 hover:scale-110 md:bottom-6"
+          className="fixed bottom-[calc(10rem+env(safe-area-inset-bottom))] right-6 z-[9999] group w-14 h-14 rounded-full shadow-2xl overflow-hidden transition-all duration-300 hover:scale-110 md:bottom-24"
           aria-label="Scroll to top"
         >
      

@@ -7,6 +7,7 @@ import { Toaster } from 'react-hot-toast';
 import Footer from '@/components/Footer';
 import MobileBottomNav from '@/components/MobileBottomNav';
 import ScrollToTopClient from './home/ScrollToTopClient';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
 export default function AppShell({ children }) {
   const pathname = usePathname();
@@ -38,6 +39,7 @@ export default function AppShell({ children }) {
       </div>
       <MobileBottomNav />
       <ScrollToTopClient />
+      <WhatsAppButton />
     </>
   );
 }
