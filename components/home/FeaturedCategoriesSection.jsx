@@ -143,7 +143,7 @@ export default function FeaturedCategoriesSection({ categories = [] }) {
           <ul
             ref={scrollerRef}
             onScroll={updateScrollState}
-            className="flex gap-4 sm:gap-5 lg:gap-6 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory scroll-smooth"
+            className="flex gap-4 sm:gap-5 lg:gap-6 overflow-x-auto pt-6 pb-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory scroll-smooth"
           >
             {categories.map((category, index) => (
               <li

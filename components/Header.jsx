@@ -116,9 +116,9 @@ export default function Header() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 lg:h-20">
+        <div className="relative flex justify-between items-center h-16 lg:h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2 group">
+          <Link href="/" className="flex items-center space-x-2 group relative z-10">
             <div className="w-9 h-9 rounded-full overflow-hidden shadow-sm group-hover:shadow-md transition-all duration-300 flex-shrink-0 bg-slate-900 ring-1 ring-slate-200">
               <img 
                 src={(s.logo && s.logo.trim()) ? s.logo : '/images/logoEliteStore.jpg'} 
@@ -131,10 +131,15 @@ export default function Header() {
                 }}
               />
             </div>
-            <span className="hidden sm:inline text-xl font-bold text-slate-900">
+            <span className="hidden md:inline text-xl font-bold text-slate-900">
               {s.siteName || s.siteNameEnglish || ""}
             </span>
           </Link>
+
+          {/* Mobile: site name centered */}
+          <span className="md:hidden absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-lg font-bold text-slate-900 whitespace-nowrap pointer-events-none">
+            {s.siteName || s.siteNameEnglish || ""}
+          </span>
 
           {/* Search Bar */}
           <form onSubmit={handleSearch} className="hidden md:flex flex-1 mx-8">

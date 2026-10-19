@@ -40,8 +40,6 @@ const supportLinks = [
   { href: '/return-policy', label: 'রিটার্ন নীতি' },
   { href: '/delivery-info', label: 'ডেলিভারির তথ্য' },
   { href: '/contact', label: 'যোগাযোগ করুন' },
-  { href: '/privacy-policy', label: 'গোপনীয়তা নীতি' },
-  { href: '/terms-of-service', label: 'পরিষেবার শর্তাবলী' },
 ];
 
 const trustItems = [
