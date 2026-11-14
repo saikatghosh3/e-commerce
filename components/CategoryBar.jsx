@@ -82,7 +82,7 @@ export default function CategoryBar() {
 
   return (
     <div className="bg-gradient-to-r from-orange-600 via-orange-600 to-orange-700 text-white border-b border-orange-800/30 shadow-sm">
-      <div className="hidden md:flex items-stretch h-11 px-2">
+      <div className="hidden md:flex items-stretch h-11 px-2 justify-center">
         <div className="flex items-stretch min-w-0 overflow-hidden gap-1.5">
           <Link
             href="/products"
@@ -138,7 +138,7 @@ export default function CategoryBar() {
         </div>
 
         {overflow.length > 0 && (
-          <div ref={moreRef} className="relative flex items-stretch flex-shrink-0 ml-auto">
+          <div ref={moreRef} className="relative flex items-stretch flex-shrink-0">
             <button
               type="button"
               onClick={() => setOpenMore((v) => !v)}

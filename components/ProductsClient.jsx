@@ -2,10 +2,11 @@
 
 import { Suspense, useEffect, useState, useTransition } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import ProductCard from '@/components/ProductCard';
-import { Filter, SlidersHorizontal, Tag, X, Search, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Filter, SlidersHorizontal, Tag, X, Search, ChevronLeft, ChevronRight, Sparkles, TrendingUp } from 'lucide-react';
 
-function ProductsPageContent({ initialProducts, initialPagination, serverCategories }) {
+function ProductsPageContent({ initialProducts, initialPagination, serverCategories, searchQuery = '', suggestions = [], suggestionSource = 'popular' }) {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -261,15 +262,63 @@ function ProductsPageContent({ initialProducts, initialPagination, serverCategor
                 )}
               </>
             ) : (
-              <div className="text-center py-20 bg-white rounded-lg border border-slate-200 shadow-sm">
-                <div className="max-w-md mx-auto">
+              <div className="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+                <div className="text-center py-14 px-4 sm:px-6">
                   <Search size={48} className="mx-auto text-slate-300 mb-4" />
-                  <h3 className="text-xl font-semibold text-slate-800 mb-2">কোন পণ্য পাওয়া যায়নি</h3>
-                  <p className="text-slate-500 mb-6">আপনার ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন</p>
+                  <h3 className="text-xl font-semibold text-slate-800 mb-2">
+                    {searchQuery ? (
+                      <>“{searchQuery}” এর জন্য কোনো পণ্য পাওয়া যায়নি</>
+                    ) : (
+                      'কোন পণ্য পাওয়া যায়নি'
+                    )}
+                  </h3>
+                  <p className="text-slate-500 mb-6">
+                    {searchQuery
+                      ? 'অন্যভাবে খুঁজে দেখুন, অথবা নিচের প্রস্তাবিত পণ্যগুলো দেখে নিন'
+                      : 'আপনার ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন'}
+                  </p>
                   <button onClick={clearAllFilters} className="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 text-white rounded-xl font-medium hover:bg-slate-800 transition-all shadow-lg shadow-slate-900/10">
-                    সব ফিল্টার ক্লিয়ার করুন
+                    {searchQuery ? 'সার্চ ও ফিল্টার ক্লিয়ার করুন' : 'সব ফিল্টার ক্লিয়ার করুন'}
                   </button>
                 </div>
+
+                {suggestions.length > 0 && (
+                  <div className="border-t border-slate-100 bg-slate-50/60 px-4 sm:px-6 lg:px-8 py-10 text-left">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+                      <div className="flex items-center gap-3">
+                        <span className="p-2.5 bg-orange-100 rounded-xl shrink-0">
+                          {suggestionSource === 'related' ? (
+                            <Sparkles size={18} className="text-orange-600" />
+                          ) : (
+                            <TrendingUp size={18} className="text-orange-600" />
+                          )}
+                        </span>
+                        <div>
+                          <h4 className="text-lg font-bold text-slate-900">
+                            {suggestionSource === 'related' ? 'সম্পর্কিত পণ্য' : 'জনপ্রিয় পণ্য'}
+                          </h4>
+                          <p className="text-sm text-slate-500">
+                            {suggestionSource === 'related'
+                              ? 'আপনার খোঁজের সাথে মিলে যাওয়া পণ্যগুলো দেখে নিন'
+                              : 'সেরা বিক্রি ও ফিচার্ড পণ্যগুলো এখানে'}
+                          </p>
+                        </div>
+                      </div>
+                      <Link
+                        href="/products"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-600 hover:text-orange-700 transition-colors self-start sm:self-center"
+                      >
+                        সব পণ্য দেখুন
+                        <ChevronRight size={16} />
+                      </Link>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3 sm:gap-5 sm:grid-cols-3 xl:grid-cols-4">
+                      {suggestions.map((product) => (
+                        <ProductCard key={product._id} product={product} />
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -279,7 +328,7 @@ function ProductsPageContent({ initialProducts, initialPagination, serverCategor
   );
 }
 
-export default function ProductsClient({ initialProducts, initialPagination, serverCategories }) {
+export default function ProductsClient({ initialProducts, initialPagination, serverCategories, searchQuery = '', suggestions = [], suggestionSource = 'popular' }) {
   return (
     <Suspense
       fallback={
@@ -308,6 +357,9 @@ export default function ProductsClient({ initialProducts, initialPagination, ser
         initialProducts={initialProducts}
         initialPagination={initialPagination}
         serverCategories={serverCategories}
+        searchQuery={searchQuery}
+        suggestions={suggestions}
+        suggestionSource={suggestionSource}
       />
     </Suspense>
   );

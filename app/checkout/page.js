@@ -658,8 +658,8 @@ export default function CheckoutPage() {
       return total + price * item.quantity;
     }, 0);
 
-    // বাংলাদেশী শিপিং (৫০০০+ টাকায় ফ্রি)
-    const shippingCost = subtotal > 5000 ? 0 : 150;
+    // বাংলাদেশী শিপিং (৫০০০+ টাকায় ফ্রি, খালি কার্টে কোনো চার্জ নেই)
+    const shippingCost = subtotal > 0 ? (subtotal > 5000 ? 0 : 150) : 0;
     const total = subtotal + shippingCost - discount;
 
     return { subtotal, shippingCost, total };

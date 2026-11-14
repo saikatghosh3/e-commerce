@@ -141,24 +141,8 @@ export default function Header() {
             {s.siteName || s.siteNameEnglish || ""}
           </span>
 
-          {/* Search Bar */}
-          <form onSubmit={handleSearch} className="hidden md:flex flex-1 mx-8">
-            <div className="relative w-full max-w-md mx-auto">
-              <input
-                type="text"
-                placeholder="পণ্য খুঁজুন..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all duration-200"
-              />
-              <button type="submit" className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-orange-600 transition-colors">
-                <Search size={20} />
-              </button>
-            </div>
-          </form>
-
-          {/* Desktop Actions */}
-          <div className="hidden md:flex items-center space-x-6">
+          {/* Desktop: nav links — dead center of navbar (xl+ only, guaranteed space) */}
+          <nav className="hidden xl:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center gap-8 z-10 whitespace-nowrap">
             <Link
               href="/products"
               className={navLinkClass(pathname.startsWith('/products'))}
@@ -173,8 +157,47 @@ export default function Header() {
               <PackageSearch size={18} />
               ট্র্যাক অর্ডার
             </Link>
+          </nav>
 
-            <Link href="/wishlist" className="relative text-gray-700 hover:text-orange-600 transition-colors">
+          {/* Desktop: search + actions (right side) */}
+          <div className="hidden md:flex flex-1 xl:flex-none items-center gap-5 xl:gap-6">
+            {/* Search Bar */}
+            <form onSubmit={handleSearch} className="flex flex-1 xl:flex-none mx-4 xl:mx-0 xl:w-72">
+              <div className="relative w-full max-w-md mx-auto">
+                <input
+                  type="text"
+                  placeholder="পণ্য খুঁজুন..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all duration-200"
+                />
+                <button type="submit" className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-orange-600 transition-colors">
+                  <Search size={20} />
+                </button>
+              </div>
+            </form>
+
+            {/* Nav links — right side until xl (centered nav takes over at xl+) */}
+            <div className="flex items-center gap-5 xl:hidden">
+              <Link
+                href="/products"
+                className={navLinkClass(pathname.startsWith('/products'))}
+              >
+                কেনাকাটা
+              </Link>
+
+              <Link
+                href="/track-order"
+                className={`flex items-center gap-1.5 ${navLinkClass(pathname.startsWith('/track-order'))}`}
+              >
+                <PackageSearch size={18} />
+                ট্র্যাক অর্ডার
+              </Link>
+            </div>
+
+            {/* Action icons */}
+            <div className="flex items-center gap-4 xl:gap-5">
+              <Link href="/wishlist" className="relative text-gray-700 hover:text-orange-600 transition-colors">
               <Heart size={22} />
               {wishlistCount > 0 && (
                 <span className="absolute -right-2 -top-2 min-w-5 h-5 px-1.5 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">
@@ -248,6 +271,7 @@ export default function Header() {
                 Sign In
               </Link>
             )}
+            </div>
           </div>
 
           {/* Mobile Menu Button */}

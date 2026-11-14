@@ -54,6 +54,12 @@ export default function CartPage() {
         data.products.forEach((product) => {
           productsMap[product._id] = product;
         });
+
+        const validCart = cartItems.filter((item) => productsMap[item.productId]);
+        if (validCart.length !== cartItems.length) {
+          setCartItems(validCart);
+          saveCart(validCart);
+        }
       }
 
       setProducts(productsMap);
@@ -100,7 +106,7 @@ export default function CartPage() {
   };
 
   const subtotal = calculateSubtotal();
-  const shippingCost = subtotal > 5000 ? 0 : 150; // ৫০০০+ টাকায় ফ্রি শিপিং
+  const shippingCost = subtotal > 0 ? (subtotal > 5000 ? 0 : 150) : 0; // ৫০০০+ টাকায় ফ্রি শিপিং, খালি কার্টে কোনো চার্জ নেই
   const total = subtotal + shippingCost - discount;
 
   const handleApplyPromo = async () => {

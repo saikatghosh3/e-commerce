@@ -1,4 +1,4 @@
-import { getProducts, getCategories } from '@/lib/queries';
+import { getProducts, getCategories, getSearchSuggestions } from '@/lib/queries';
 import ProductsClient from '@/components/ProductsClient';
 
 export default async function ProductsPage({ searchParams }) {
@@ -15,11 +15,21 @@ export default async function ProductsPage({ searchParams }) {
     getCategories(),
   ]);
 
+  // Zero results = marketing opportunity: always suggest alternatives instead
+  // of showing a dead end (relaxed match first, then popular products).
+  let suggestions = { products: [], source: 'popular' };
+  if (productsData.products.length === 0) {
+    suggestions = await getSearchSuggestions(search, 8);
+  }
+
   return (
     <ProductsClient
       initialProducts={productsData.products}
       initialPagination={productsData.pagination}
       serverCategories={categories}
+      searchQuery={search || ''}
+      suggestions={suggestions.products}
+      suggestionSource={suggestions.source}
     />
   );
 }
