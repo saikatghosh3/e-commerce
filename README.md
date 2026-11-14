@@ -19,9 +19,13 @@
 
 <div align="center">
 
-![Elite Store — Homepage](public/hero1.png)
+<img src="public/images/storefront-homepage.png" alt="Elite Store homepage showing the storefront hero and featured content" width="100%">
 
-*Home page — hero banner, featured categories, best-selling products, and promotional slots*
+*Homepage — storefront hero, promotions, and shopping benefits*
+
+<img src="public/images/storefront-catalog.png" alt="Elite Store product catalog showing product categories and shopping controls" width="100%">
+
+*Product catalog — categories, filters, and product listings*
 
 </div>
 
