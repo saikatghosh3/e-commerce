@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { Heart, Menu, PackageSearch, Search, ShoppingCart, ShoppingBag, X, User, LogOut, ChevronRight } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useSelector, useDispatch } from 'react-redux';
@@ -291,13 +292,14 @@ export default function Header() {
       <CategoryBar />
 
       {/* Mobile Drawer */}
-      {isOpen && (
-        <div className="md:hidden fixed inset-0 z-[60]">
+      {isOpen && typeof document !== 'undefined' && createPortal(
+        <div className="md:hidden fixed inset-0 z-[80]">
           {/* Backdrop */}
-          <div
+          <button
+            type="button"
             className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm animate-fade-in"
             onClick={() => setIsOpen(false)}
-            aria-hidden="true"
+            aria-label="মেনু বন্ধ করুন"
           />
 
           {/* Panel */}
@@ -305,7 +307,7 @@ export default function Header() {
             role="dialog"
             aria-modal="true"
             aria-label="মেনু"
-            className="absolute right-0 top-0 h-full w-[86%] max-w-sm bg-white shadow-2xl animate-drawer-in flex flex-col"
+            className="absolute right-0 top-0 flex h-screen h-[100dvh] w-[min(88vw,24rem)] flex-col bg-white shadow-2xl animate-drawer-in"
           >
             {/* Drawer header */}
             <div className="flex items-center justify-between px-4 h-14 border-b border-slate-100 shrink-0 bg-white">
@@ -320,7 +322,7 @@ export default function Header() {
             </div>
 
             {/* Scrollable content */}
-            <div className="flex-1 overflow-y-auto overscroll-contain">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
               {/* User or login */}
               <div className="px-4 pt-4 pb-3">
                 {isLoggedIn ? (
@@ -423,7 +425,7 @@ export default function Header() {
             </div>
 
             {/* Drawer footer — Cart CTA */}
-            <div className="shrink-0 border-t border-slate-100 p-4 bg-white">
+            <div className="shrink-0 border-t border-slate-100 bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
               <Link
                 href="/cart"
                 onClick={() => setIsOpen(false)}
@@ -434,7 +436,8 @@ export default function Header() {
               </Link>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </header>
   );
