@@ -396,7 +396,7 @@
 //                           <div className="flex items-center gap-1">
 //                             <button
 //                               type="button"
-//                               onClick={() => handleEdit(advertisement)}
+//
 //                               className="rounded-md p-1.5 text-orange-600 hover:bg-orange-50"
 //                               title="Edit"
 //                             >
@@ -404,7 +404,7 @@
 //                             </button>
 //                             <button
 //                               type="button"
-//                               onClick={() => handleDelete(advertisement._id)}
+//
 //                               className="rounded-md p-1.5 text-red-600 hover:bg-red-50"
 //                               title="Delete"
 //                             >
